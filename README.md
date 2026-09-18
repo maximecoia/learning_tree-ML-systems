@@ -5,7 +5,7 @@
 **From a blank file to a contribution in an inference engine, and the public
 trace of the work as it happens.**
 
-`prep` → `inference` → `C++ & concurrency` → `parallelism` → `CUDA` → `contribution`
+`prep` → `inference` → `C++ & concurrency` → `parallelism & contribution` → `CUDA` → `common core`
 
 Phase 1 of 8 · September 2026
 
@@ -19,7 +19,7 @@ This repository is the public trace of a roadmap toward ML systems: the layer of
 the field where the question is no longer whether a model is correct, but what
 it costs to run, and where the time actually goes.
 
-The plan is eight phases and 106 sub-modules, spread across the 42 curriculum
+The plan is eight phases and 98 sub-modules, spread across the 42 curriculum
 and the years after it. Two layers run in parallel the whole way. The imposed
 layer is the 42 common core, which buys the title and the time. The added layer
 is what produces anything rare. A phase counts as done when both are.
@@ -35,14 +35,14 @@ write it again from a blank file is.
 
 | Phase | Window | What it buys | Sub-modules |
 |---|---|---|---|
-| **`ms-00-prepa`** — the prep, C and Python | Sept–Oct 2026 | enter the school with the libft done, a GPT trained by hand, and a C inference engine whose throughput is measured and placed on a roofline | 15 |
-| `ms-01-inference` — graded C, measured inference | weeks 1–8 | produce the saturation curve of an unknown inference server in half a day | 18 |
-| `ms-02-cpp-concurrence` — C++ and concurrency | weeks 9–20 | concurrent code whose freedom from starvation is shown by measurement, and an unknown execution timeline read in ten minutes | 20 |
-| `ms-03-parallelisme` — parallelism, first kernel | weeks 21–34 | say before writing a kernel whether it will be compute- or memory-bound, and justify it to an order of magnitude | 12 |
-| `ms-04-cuda` — CUDA properly | weeks 35–46 | a kernel that beats the reference on a bounded case, gain reproducible with its standard deviation, and where it loses too | 17 |
-| `ms-05-contribution` — contribution to an engine | weeks 47–57 | a PR in vLLM or SGLang on the scheduler or the cache, gain measured and published, review taken up by a maintainer | 12 |
-| `ms-06-specialisation` — specialisation, first internship | 2028 onward | numerical precision, multi-GPU, operations and evaluation, then a page of deliverables that reads without explanation | 11 |
-| `ms-07-stage-2` — second internship | after the first | the European arm of an American company in the field | 1 |
+| **[`ms-00-prepa`](ms-00-prepa)** — the prep, C and Python | Sept–Oct 2026 | enter the school with the libft done, a GPT trained by hand, and a C inference engine whose throughput is measured and placed on a roofline | 9 |
+| [`ms-01-inference`](ms-01-inference) — graded C, measured inference | weeks 1–8 | produce the saturation curve of an unknown inference server in half a day | 18 |
+| [`ms-02-cpp-concurrence`](ms-02-cpp-concurrence) — C++ and concurrency | weeks 9–20 | concurrent code whose freedom from starvation is shown by measurement, and an unknown execution timeline read in ten minutes | 20 |
+| [`ms-03-parallelisme`](ms-03-parallelisme) — parallelism, first kernel, entering vLLM | weeks 21–34 | say before writing a kernel whether it will be compute- or memory-bound, and a PR in vLLM or SGLang on the scheduler or the cache, review taken up by a maintainer | 21 |
+| [`ms-04-cuda`](ms-04-cuda) — CUDA properly | weeks 35–46 | a kernel that beats the reference on a bounded case, gain reproducible with its standard deviation, and where it loses too | 16 |
+| [`ms-05-fin-tronc-commun`](ms-05-fin-tronc-commun) — the end of the common core | weeks 47–57 | the four remaining imposed projects, crossed fast and with nothing added for pleasure | 4 |
+| [`ms-06-specialisation`](ms-06-specialisation) — specialisation, first internship | 2028 onward | numerical precision, multi-GPU, operations and evaluation, then a page of deliverables that reads without explanation | 9 |
+| [`ms-07-stage-2`](ms-07-stage-2) — second internship | after the first | the European arm of an American company in the field | 1 |
 
 The windows are the plan's own, not a commitment. A phase opens on its
 prerequisites rather than on a date, so the order is fixed and the pace is not.
@@ -54,24 +54,91 @@ through to the logits, with the shapes annotated at every step.**
 
 ## Where the work stands
 
-Phase 1, `ms-00-prepa`, is the one in progress.
+Phase 1, `ms-00-prepa`, is the one in progress. **32 of 40 graded exercises** on
+the path, with 43 days before it closes.
 
 | Track | State | |
 |---|---|---|
 | **The Python socle** | 26 of 26 exercises, complete | [`PYTHON.md`](PYTHON.md) |
-| **Neural Networks: Zero to Hero** | 8 of 8 units written, 3 shipped with runnable code | [`z2h-karpathy/`](z2h-karpathy) |
-| The C engine, the libft | not started here | |
+| **The route to the trained GPT** | 0 of 6 steps — the live track | [below](#the-route-to-the-trained-gpt) |
+| **Linear algebra** | 0 of 8 exercises, half an hour a day | |
+| The C tracks | kept out of this repository | [below](#why-the-c-tracks-are-not-here) |
+| Zero to Hero | taken off the path, and out of this repository | [below](#zero-to-hero-and-why-it-left) |
 
-### The Python socle — complete
+The denominator excludes the eight Zero to Hero units, taken off the path, and
+the C engine, which cannot begin before the trained model exists. Counting an
+abandoned track in a ratio makes a decision look like a delay.
+
+## The route to the trained GPT
+
+The phase is graded on one object: a causal GPT written from a blank file, in
+`torch`, with the attention written by hand rather than called.
+
+**Nothing in this repository teaches it, and that is deliberate.** The plan used
+to carry its own course, and the count that ended it is short: over eleven days
+it produced 141,783 lines of written lessons and 2,038 lines of machine
+learning code, while zero of the thirty-four exercises that already existed had
+been handed in. A lesson written by hand and then marked by its own author has
+no external referent. So every step is now handed to an assignment that already
+ships its own grader.
+
+| | Step | What grades it |
+|---|---|---|
+| 1 | Tensor Puzzles — 21 puzzles, one line each | the checker inside the notebook |
+| 2 | Text data: tokenizer, sliding window, embeddings | the book's exercise solutions and chapter quiz |
+| 3 | Causal attention: scores, mask, multiple heads | same, plus gate 3 below |
+| 4 | The GPT: blocks, normalisation, residuals, logits | gates 1, 2, 4 and 6 below |
+| 5 | Pretraining: the loop, train and validation loss, sampling | gate 5 below |
+| 6 | CS336 assignment 1 — the 15 architecture-agnostic adapters | its public `pytest` suite |
+
+Step 6 is the one that makes the rest checkable by something other than a
+reading. Of that assignment's 21 adapters, 15 do not depend on its architecture
+— softmax, cross entropy, AdamW, batching, checkpoints, attention without
+positions — and those 15 cover exactly the material of steps 1 to 5. The
+remaining 6 are the 2026 variants, and they come after the deliverable.
+
+### The acceptance test
+
+It is already written, it is black-box, and it states what breaking each check
+costs, measured against a reference implementation rather than asserted.
+
+| Gate | What has to land |
+|---|---|
+| 1 | `(B,T) → (B,T,V)`, and no loss when no target is given |
+| 2 | loss at initialisation inside `[4.12, 4.92]`, where `ln(65) = 4.1744` |
+| 3 | drift **exactly 0.0** when tokens after position `t` change — dropping the mask gives 1.42e-01 |
+| 4 | 0.0010 on a task only position can solve — without position embeddings it sits at 3.4658 |
+| 5 | 0.0108 after 400 steps overfitting 32 fixed sequences |
+| 6 | `generate` survives a context longer than the block size |
+
+It reads tensors in and tensors out, never the architecture, so any number of
+layers, heads or norms passes as long as the model is a causal language model.
+That is what let the teaching layer be replaced without touching the exam.
+
+**What lands here is not the route.** The assignments live in their own
+repositories. What lands here is the output: the trained model, the corpus with
+its provenance and its deduplication, the full curves, unsorted samples, and the
+write-up that has to hold up without the code on screen.
+
+## Why the C tracks are not here
+
+The libft and the projects that follow it are 42 subjects. Publishing a solution
+to one is against the school's charter, and this repository is also the tree the
+grader reads, so finishing one here would publish it by accident. The
+`.gitignore` refuses them by name, and the list was built from the curriculum's
+own `source` field rather than by eye. What stays publishable is what is built
+*on top* of those subjects, which is the part worth showing.
+
+## The Python socle — complete
 
 Three modules, three questions, 26 exercises each small enough to be rebuilt
 from a blank file.
 
 | Module | Question | |
 |---|---|---|
-| [`py-01-basics`](py-01-basics) | Can you get a correct answer out of input you do not control? | 9 of 9 |
-| [`py-02-advanced`](py-02-advanced) | Can you build a type that makes the wrong answer unrepresentable? | 9 of 9 |
-| [`py-03-livrer`](py-03-livrer) | Can someone else install it and run it without asking you how? | 8 of 8 |
+| [`py-01-basics`](ms-00-prepa/py-01-basics) | Can you get a correct answer out of input you do not control? | 9 of 9 |
+| [`py-02-advanced`](ms-00-prepa/py-02-advanced) | Can you build a type that makes the wrong answer unrepresentable? | 9 of 9 |
+| [`py-03-livrer`](ms-00-prepa/py-03-livrer) | Can someone else install it and run it without asking you how? | 8 of 8 |
 
 It ends in a command, installed and on the PATH:
 
@@ -84,30 +151,24 @@ latence n=3 moy=17.67 p95=31.00 ms
 The full write-up, exercise by exercise, with the decisions that were worth
 naming, is in [`PYTHON.md`](PYTHON.md).
 
-### Zero to Hero — three units shipped
+## Zero to Hero, and why it left
 
-Karpathy's eight lectures, rebuilt by hand: a scalar autograd engine, a bigram
-model built twice by two unrelated routes, then the Bengio MLP.
+Three of Karpathy's lectures were rebuilt here by hand — a scalar autograd
+engine, a bigram model built twice by two unrelated routes, and the Bengio MLP.
+They ran, and their checks passed.
 
-| | Unit | Builds | Code |
-|---|---|---|---|
-| 1 | [`z2h-01-micrograd`](z2h-karpathy/z2h-01-micrograd) | reverse-mode autograd, by hand | **Shipped**, no dependencies |
-| 2 | [`z2h-02-bigrammes`](z2h-karpathy/z2h-02-bigrammes) | the same model by counting and by gradient descent | **Shipped** |
-| 3 | [`z2h-03-mlp`](z2h-karpathy/z2h-03-mlp) | the Bengio et al. 2003 MLP | **Shipped** |
-| 4–8 | activations, backprop, WaveNet, GPT, BPE | | written up, code to come |
+They are no longer in this repository, and the reason is one measurement: across
+the fifteen sub-modules of the prep, the word `torch` appears twice and `numpy`
+never, while the acceptance test imports `torch` on its first line. The units
+build on a scalar engine the exam never loads. **The layer meant to prepare for
+the deliverable was not teaching the object the deliverable is graded on**, so
+it was replaced rather than finished, and the page stopped being organised
+around it.
 
-```bash
-cd z2h-karpathy/z2h-01-micrograd && python3 verifier.py
-```
-
-```
-1. reference neuron, bit for bit     OK     all five exact
-2. a + a gives a.grad == 2           OK     expected 2.0                   got 2
-3. loss < 0.01 and 4 signs right     OK     expected < 0.01                got 0.005104
-ALL OK
-```
-
-The module page is [`z2h-karpathy/README.md`](z2h-karpathy).
+The work is not deleted — it is in this repository's history, and its checks
+still run wherever it is kept. It is simply not the road any more, and a
+showcase that keeps its abandoned road in the middle of the page is describing
+the past.
 
 ## How this is verified
 
@@ -116,40 +177,58 @@ before being trusted. A check that cannot fail is worse than no check.
 
 Where a result is deterministic, the check is exact to the digit. Where it is
 not, the check compares against a **range** set by the measured noise floor:
-three runs of the unit 3 MLP differing only in the minibatch draw give 2.1595,
-2.1870 and 2.1899, so the floor is 0.03, and demanding an exact value would fail
-a correct model one time in two.
+three runs of an MLP differing only in the minibatch draw gave 2.1595, 2.1870
+and 2.1899, so the floor is 0.03, and demanding an exact value would fail a
+correct model one time in two.
+
+The same rule decides which sources are used at all. A source is taken when it
+arrives with a grader that is not its own reader — a checker in the notebook, a
+public test suite, a black-box acceptance test with published failure values. It
+is the reason the six steps above are borrowed rather than written.
 
 The advice the sources give is measured rather than repeated. Of the three
 improvements Bengio et al. 2003 names, one pays (−0.048), one is ten times below
 the noise floor, and the one the lecture calls most promising costs (+0.165).
 
-## What comes next
-
-Unit 4, activations and BatchNorm: why a network's initial loss is 27 instead of
-3.3, and the diagnostics that say it is sick before the curve does.
-
-After Zero to Hero, phase 1 closes on the C inference engine and the token path
-drawn from memory.
-
 ## Layout
 
+**One folder per phase, and inside it one folder per sub-module.** Each phase
+carries a page listing every sub-module it declares, what grades it, and where
+its work is — including the ones that are deliberately not here.
+
 ```
-README.md              this page: the roadmap, and where it stands
-PYTHON.md              the Python socle, exercise by exercise
-py-01-basics/          correct answers out of input you do not control
-py-02-advanced/        types that make the wrong answer unrepresentable
-py-03-livrer/          the result, installable and on the PATH
-z2h-karpathy/          Neural Networks: Zero to Hero
-    z2h-01-micrograd/  reverse-mode autograd
-    z2h-02-bigrammes/  the bigram model, both roads
-    z2h-03-mlp/        the Bengio MLP
+README.md                  this page: the roadmap, and where it stands
+PYTHON.md                  the Python socle, exercise by exercise
+ms-00-prepa/               the prep — Sept–Oct 2026
+    README.md              its 15 sub-modules and their state
+    py-01-basics/          correct answers out of input you do not control
+    py-02-advanced/        types that make the wrong answer unrepresentable
+    py-03-livrer/          the result, installable and on the PATH
+ms-01-inference/ … ms-07-stage-2/
+    README.md              the same page, for a phase not yet opened
 ```
 
-## Source and licence
+The phase pages are generated from the curriculum and from the table above, not
+written by hand. Three README drifts on this project were all hand-copied
+figures going stale, and a page that reads its sources cannot drift without them.
 
-The Zero to Hero lectures, notebooks and datasets are Andrej Karpathy's, MIT
-licensed: [karpathy/nn-zero-to-hero](https://github.com/karpathy/nn-zero-to-hero),
+The 42 subjects are absent by policy, not by accident, and the route's
+assignments are other people's work and stay in their own repositories. Phase 1
+lands here when the trained model does.
+
+## Sources and licence
+
+The route: Sebastian Raschka, *Build a Large Language Model (From Scratch)*
+([`rasbt/LLMs-from-scratch`](https://github.com/rasbt/LLMs-from-scratch)) ·
+Stanford CS336, *Language Modeling from Scratch*
+([`stanford-cs336`](https://github.com/stanford-cs336)) · Sasha Rush,
+[Tensor Puzzles](https://github.com/srush/Tensor-Puzzles).
+
+The road that was taken off: the Zero to Hero lectures, notebooks and datasets
+are Andrej Karpathy's, MIT licensed —
+[karpathy/nn-zero-to-hero](https://github.com/karpathy/nn-zero-to-hero),
 [karpathy/micrograd](https://github.com/karpathy/micrograd),
-[karpathy/makemore](https://github.com/karpathy/makemore). The code here was
-typed, not copied. Everything else is original work.
+[karpathy/makemore](https://github.com/karpathy/makemore). What was built from
+them here was typed, not copied, and it remains in this repository's history.
+
+Everything else is original work.
