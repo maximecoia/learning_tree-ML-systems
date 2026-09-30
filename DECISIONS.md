@@ -7,9 +7,11 @@ opinion, and this repository tries not to publish those.
 
 1. [Borrowed graders, not written lessons](#borrowed-graders-not-written-lessons)
 2. [Zero to Hero, and why it left](#zero-to-hero-and-why-it-left)
-3. [The one date I do not set](#the-one-date-i-do-not-set)
-4. [What the agents changed, and what they did not](#what-the-agents-changed-and-what-they-did-not)
-5. [How a check is calibrated](#how-a-check-is-calibrated)
+3. [CS336, and why it left the prep](#cs336-and-why-it-left-the-prep)
+4. [The C engine, and why it moved to phase 2](#the-c-engine-and-why-it-moved-to-phase-2)
+5. [The one date I do not set](#the-one-date-i-do-not-set)
+6. [What the agents changed, and what they did not](#what-the-agents-changed-and-what-they-did-not)
+7. [How a check is calibrated](#how-a-check-is-calibrated)
 
 ## Borrowed graders, not written lessons
 
@@ -19,10 +21,11 @@ machine learning code, while zero of the thirty-four exercises that already
 existed had been handed in. A lesson written by hand and then marked by its own
 author has no external referent.
 
-So every step of the route to the trained GPT is now handed to an assignment
-that already ships its own grader: the checker inside the Tensor Puzzles
-notebook, the public `pytest` suite of CS336, and a black-box acceptance test
-whose failure values are published.
+So every step of the route to the trained GPT is now handed to something that
+already exists and can grade it: the checker inside the Tensor Puzzles
+notebook, and a black-box acceptance test whose failure values are published.
+The public `pytest` suite of CS336 was a third, until it left the prep for the
+reasons [below](#cs336-and-why-it-left-the-prep).
 
 Steps 2 to 5, the chapters of Raschka's book, are the exception, and it is
 stated rather than left to be found. The book ships almost no assertions: its
@@ -47,6 +50,68 @@ graded on**, so it was replaced rather than finished.
 
 The work is not deleted. It is in this repository's history, and its checks
 still run wherever it is kept. It is simply not the road any more.
+
+## CS336, and why it left the prep
+
+The first assignment of Stanford's CS336 was the route's last step: fifteen of
+its twenty-one adapters, the ones that do not depend on the architecture,
+graded by its public suite. It left the prep on 2026-09-30, on four
+measurements.
+
+- **It graded what was already graded.** The curriculum said so itself: the
+  fifteen adapters cover exactly the material of Raschka's chapters 2 to 5.
+  Those chapters have their own tests, and the seven gates of the acceptance
+  test grade the same model a third time.
+- **Two thirds of its tests were a tokenizer the plan had dropped.** The byte
+  pair encoder carried 28 of its 42 tests, and the acceptance test takes a
+  character vocabulary.
+- **Its window did not exist.** Once the trained model became the only goal of
+  the prep, CS336 was moved out of the window until 31 October, the day the
+  phase closes.
+- **Nothing depended on it.** No sub-module listed it as a prerequisite, and
+  the second assignment, the systems half, ships the course's own
+  implementation of the first.
+
+What it took with it, and this is its real cost: it was the only grader on the
+route written by someone else about the model itself, and it was the only one
+that asked for AdamW, a learning-rate schedule, gradient clipping and a
+resumable checkpoint written by hand. None of those is graded here any more.
+The acceptance test trains with `torch.optim.AdamW`, and nothing in the target
+asks for it to be rewritten.
+
+**What it kept is the part the target uses.** The six adapters the route left
+aside are the ones that depend on the architecture, and three of them are what
+separates a Llama from the GPT-2 of the route: RMSNorm instead of LayerNorm,
+SwiGLU instead of a GELU feed-forward, rotary positions instead of learned
+ones. Most open models an inference engine serves are built that way. Those
+three tests now grade a sub-module of `ms-01-inference`, placed before the KV
+cache, because the keys that land in the cache are already rotated.
+
+## The C engine, and why it moved to phase 2
+
+`c-02-moteur`, an inference engine written in C that loads a model, generates,
+measures its throughput and places it on a roofline, was part of the prep's
+promise. Its row said it was out of the window because it needed the weights
+L1 produces. It moved to `ms-01-inference` on 2026-09-30, on three findings.
+
+- **The stated dependency was false.** Its grader never loads L1: it builds its
+  own toy model from a seed, eight dimensions and two heads, and compares the
+  engine against a Python reference of the same arithmetic. Its weight format
+  could not load L1 anyway: one layer, RMSNorm, ReLU and learned positions,
+  where the GPT of the route has several blocks, LayerNorm and GELU.
+- **Its slot did not exist.** It was ordered after L1, and L1 closes on
+  31 October, the day the prep closes.
+- **Its lessons are the ones phase 2 teaches.** Its throughput step asks for a
+  timing that ignores warm-up, which is the competence of `mes-01-chronometre`,
+  now its prerequisite. Its KV cache is what `inf-03-cache-kv` measures, and
+  its roofline is how `inf-02-prefill-decode` reads prefill and decode.
+
+It now sits after the measurement modules and before the served-model ones, so
+the engine is written with a stopwatch in hand, and the cache and the regimes
+are then measured on a server by someone who has built both. Nothing depended
+on it, so no other sub-module moved. What it costs is time in a phase that
+already holds the school's graded C: seven exercises, budgeted at about thirty
+hours, and not measured.
 
 ## The one date I do not set
 
