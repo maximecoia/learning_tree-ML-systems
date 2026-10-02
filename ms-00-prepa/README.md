@@ -11,7 +11,7 @@
 
 ## What to do, in order
 
-One table, from what is done to what waits. Every state is read from a grader, never from the presence of a file: `./exo` runs the curriculum's checkers, each borrowed assignment brings its own, and `verifier.py` holds the 7 gates of the acceptance test. The first row without a tick is the work of today, marked →. The route closes on 18 October 2026 and the phase on 31 October 2026; `./exo` prints the pace those dates imply.
+Closed on 2 October 2026. The table stays as the record of what closed the phase, and every state in it is still read from a grader, never from the presence of a file: `./exo` runs the curriculum's checkers, each borrowed assignment brings its own and `verifier.py` holds the 7 gates of the acceptance test.
 
 | | Step | State | What grades it | Where |
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ One table, from what is done to what waits. Every state is read from a grader, n
 | ✓ | The GPT: blocks, normalisation, residuals, logits (Raschka ch. 4) | `test_ch04.py`, 14 tests: ✓ | `test_ch04.py` | [rte-route-l1/ch04.py](rte-route-l1/ch04.py), from [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) |
 | ✓ | Pretraining: the loop, train and validation loss, sampling (Raschka ch. 5) | `test_ch05.py`, 17 tests: ✓ | `test_ch05.py` | [rte-route-l1/ch05.py](rte-route-l1/ch05.py), from [rasbt/LLMs-from-scratch](https://github.com/rasbt/LLMs-from-scratch) |
 | ✓ | L1, part 1 of 2: `gpt.py`, written from a blank file, passes the acceptance test | ✓ 7 of 7 gates · gate 7 on `verne` | `verifier.py`, [the gates](../README.md#the-acceptance-test) | lands here with the model |
-|  | L1, part 2 of 2: the public write-up, `l1-01-gpt-corpus`. The chosen corpus, the run, both curves, unsorted samples and the report | a person grades it, not a terminal · not counted here | a reader, who replays it without asking a question: [what it holds](../README.md#what-closes-l1) | lands here with the model |
+| ✓ | L1, part 2 of 2: the public write-up, `l1-01-gpt-corpus`. The chosen corpus, the run, both curves, unsorted samples and the report | ✓ validated on 2 October 2026 · not counted here | a reader, who replays it without asking a question: [what it holds](../README.md#what-closes-l1) | [l1-01-gpt-corpus](l1-01-gpt-corpus) |
 
 **Alongside, in the background.** The curriculum files these under a `fil` named « Maths en fond »: work that runs beside the sequence rather than as a step of it. `maths-01-algebre` ✓ 8 of 8 · `mth-03-probas` ✓ 6 of 6 · `mth-04-statistiques` ✓ 6 of 6.
 
