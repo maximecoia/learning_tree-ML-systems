@@ -8,7 +8,7 @@ The public trace of a roadmap toward ML systems, kept as the work happens.
 <img src="https://skillicons.dev/icons?i=py,pytorch,c,git,githubactions" alt="Python, PyTorch, C, Git and GitHub Actions"><br>
 <sub>in use now</sub>
 
-`prep` → `inference` → `infrastructure` → `contribution` → `agents` → `end of core` → `internship` → `first job`
+`bases` → `inference` → `infrastructure` → `contribution` → `service` → `CPU` → `profiling` → `kernel` → `CUDA` → `scale`
 
 </div>
 
@@ -22,9 +22,10 @@ first? What does a change actually buy? An inference server, a scheduler, a
 cache or a kernel decides whether a model is usable at all.
 
 This repository is the public trace of a roadmap toward that field. The roadmap
-runs alongside the common core of the 42 school. It has eight
-phases, numbered 0 to 7 like their folders, from a prep before the school to a
-first job or a work-study contract. It aims at three results a reader can
+runs alongside the common core of the 42 school. It has ten
+phases, numbered 0 to 9 like their folders, from the bases before the school
+to inference across several GPUs. Each phase names a competence; an internship
+or a first job follows from them and is not a phase. It aims at three results a reader can
 check from outside:
 
 1. the saturation curve of an unknown inference server, produced in half a day;
@@ -41,16 +42,15 @@ checks that can fail, and a write-up of what each decision cost.
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
-Phase 1, [`ms-01-inference`](ms-01-inference), is the one in progress: **40 of 46 graded exercises** pass. It is paced by school milestones 1 to 3; [`ms-00-prepa`](ms-00-prepa) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-01-inference/README.md#what-to-do-in-order) lists the work in order with the next step marked.
+Phase 3, [`ms-03-inference-basics`](ms-03-inference-basics), is the one in progress: **40 of 40 graded exercises** pass. It is paced by Maxime, after the Python piscine; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) lists the work in order with the next step marked.
 
 | Track | State | |
 |---|---|---|
-| The C of the common core, milestones 1 to 3 | 0 of 4 projects validated by the school · 5 of 6 exercises done ahead, kept out of this repository | [below](#what-is-not-here) |
-| Measuring performance | ✓ 16 of 16 exercises, complete | [the phase page](ms-01-inference/README.md#what-to-do-in-order) |
-| Measured inference | ✓ 24 of 24 exercises, complete | [the phase page](ms-01-inference/README.md#what-to-do-in-order) |
-| L2, the throughput and latency curve | a person grades it, not a terminal | [the phase page](ms-01-inference/README.md#what-to-do-in-order) |
+| Measuring performance | ✓ 16 of 16 exercises, complete | [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) |
+| Measured inference | ✓ 24 of 24 exercises, complete | [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) |
+| L2, the throughput and latency curve | a person grades it, not a terminal | [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) |
 
-The denominator leaves out `l2-01-courbe` (a public write-up, graded by a reader, not by a terminal).
+The denominator leaves out `l2-01-curve` (a public write-up, graded by a reader, not by a terminal).
 <!-- /compteurs -->
 
 ## Phase 0: a GPT trained by hand
@@ -70,20 +70,20 @@ it borrows each step from existing work.
 Raschka's book ships almost no assertions. So the tests of steps 2 to 5 are
 written here, against what each chapter states, and each suite was broken on
 purpose to prove it can fail ([why](DECISIONS.md#borrowed-graders-not-written-lessons)).
-They sit beside each answer, in [`ms-00-prepa/rte-route-l1`](ms-00-prepa/rte-route-l1),
+They sit beside each answer, in [`ms-00-foundations/rte-route-l1`](ms-00-foundations/rte-route-l1),
 and run once that directory is copied into a clone of the book.
 
 The first assignment of CS336 used to be step 6. It left the route on
 30 September 2026: its fifteen architecture-agnostic adapters graded steps 2 to
 5 a second time ([why](DECISIONS.md#cs336-and-why-it-left-the-prep)). Its three
 pieces that belong to Llama rather than to GPT-2, RMSNorm, SwiGLU and RoPE,
-moved to [`ms-01-inference`](ms-01-inference/README.md).
+moved to [`ms-03-inference-basics`](ms-03-inference-basics/README.md).
 
 ### The acceptance test
 
 It is black-box, already written, and it states what breaking each check costs,
 measured against a reference implementation:
-[`ms-00-prepa/l1-01-gpt-corpus/verifier.py`](ms-00-prepa/l1-01-gpt-corpus/verifier.py).
+[`ms-00-foundations/l1-01-gpt-corpus/verifier.py`](ms-00-foundations/l1-01-gpt-corpus/verifier.py).
 It reads tensors in and tensors out, never the architecture. Any number of
 layers, heads or norms passes, as long as the model is a causal language model.
 
@@ -131,25 +131,29 @@ L1 was published on 1 October 2026 and validated on 2 October 2026.
 <!-- avancement: written by carte_phases.py from the graders. Do not edit by hand. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/roadmap-dark.svg">
-  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-prepa, closed on 2 Oct 2026; ms-01-inference, 40 of 46 exercises; ms-02-infrastructure, milestones 4 and 5; ms-03-contribution, milestone 6; ms-04-agents-reseau, milestone 7; ms-05-fin-tronc-commun, milestone 8; ms-06-apres-tronc, after the core; ms-07-alternance, after the internship.">
+  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-foundations, closed on 2 Oct 2026; ms-01-c-core, milestones 1 to 3; ms-02-python-sysadmin, milestone 4; ms-03-inference-basics, 40 of 40 exercises; ms-04-infrastructure, milestone 5; ms-05-contribution, milestone 6; ms-06-service, milestones 7 and 8; ms-07-cpu, after the core; ms-08-profiling, after the core; ms-09-kernel, after the core; ms-10-cuda, after the core; ms-11-scale, after the core.">
 </picture>
 <!-- /avancement -->
 
 | Phase | Paced by | What it buys | Sub-modules |
 |---|---|---|---|
-| [`ms-00-prepa`](ms-00-prepa)<br>the prep, C and Python | before the school | enter the school with the libft practised and a GPT trained by hand | 9 |
-| **[`ms-01-inference`](ms-01-inference)**<br>graded C, measured inference | school milestones 1 to 3 | the graded C of milestones 1 to 3, and the saturation curve of an unknown inference server produced in half a day | 15 |
-| [`ms-02-infrastructure`](ms-02-infrastructure)<br>Python, administration, the way in | school milestones 4 and 5 | milestones 4 and 5, then the Inception stack ported to Kubernetes, serving the L2 server with its metrics in Prometheus, Go, and the inference control layer on simulated servers | 9 |
-| [`ms-03-contribution`](ms-03-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane, and interview preparation | 13 |
-| [`ms-04-agents-reseau`](ms-04-agents-reseau)<br>agents, network, routing | school milestone 7 | milestone 7, with the cost per million tokens of every model in Agent Smith's report, then a Kubernetes controller in Go | 4 |
-| [`ms-05-fin-tronc-commun`](ms-05-fin-tronc-commun)<br>the end of the common core | school milestone 8 | the last imposed project, crossed fast, taking its serving and monitoring part | 1 |
-| [`ms-06-apres-tronc`](ms-06-apres-tronc)<br>first internship, then what waited | after the common core | the first internship at a serving or infrastructure employer, paid at least the local cost of living, then the school's specialisation toward level 14, then in order the C engine, C++, CS149, the profile, CUDA, Triton and the kernel | 44 |
-| [`ms-07-alternance`](ms-07-alternance)<br>first job, or work-study and the title | after the first internship | the first job if the internship turns into one; otherwise two years of work-study in France toward 42's level 7 title | 1 |
+| [`ms-00-foundations`](ms-00-foundations)<br>the bases, C, Python and maths | before the school | enter the school with the libft practised and a GPT trained by hand | 9 |
+| [`ms-01-c-core`](ms-01-c-core)<br>the graded C of the common core | school milestones 1 to 3 | libft, ft_printf, get_next_line and push_swap, ticked here once the school's intra validates them | 4 |
+| [`ms-02-python-sysadmin`](ms-02-python-sysadmin)<br>Python, administration, network | school milestone 4 | the Python piscine, Born2beroot and NetPractice, ticked here once the school's intra validates them | 3 |
+| **[`ms-03-inference-basics`](ms-03-inference-basics)**<br>measured inference, the basics | Maxime, after the Python piscine | the saturation curve of an unknown inference server produced in half a day | 11 |
+| [`ms-04-infrastructure`](ms-04-infrastructure)<br>school and the front door | school milestone 5 | milestone 5, then the Inception stack ported to Kubernetes, serving the L2 server with its metrics in Prometheus, Go, and the inference control layer on simulated servers | 6 |
+| [`ms-05-contribution`](ms-05-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane, and interview preparation | 13 |
+| [`ms-06-service`](ms-06-service)<br>agents, network, the service | school milestones 7 and 8 | milestones 7 and 8, with the cost per million tokens of every model in Agent Smith's report, a Kubernetes controller in Go, then the last imposed project, crossed fast, taking its serving and monitoring part | 5 |
+| [`ms-07-cpu`](ms-07-cpu)<br>the C engine, parallelism on CPU | after the common core | the school's specialisation, the inference engine in C, the C++ modules up to vectors, then a thread pool, the cost of a lock, SIMD lanes and a task scheduler, measured | 11 |
+| [`ms-08-profiling`](ms-08-profiling)<br>profiling, predict then measure | after the common core | the regime of a workload predicted before it is measured, an unknown Nsight timeline read in ten minutes, the L4 profile, a GPU MODE ranking and the rest of the C++ modules | 11 |
+| [`ms-09-kernel`](ms-09-kernel)<br>the first kernel, in CUDA and Triton | after the common core | from philosophers to warps, the first CUDA kernels and their divergence, then Triton from vector addition to matmul, with a written measurement note | 6 |
+| [`ms-10-cuda`](ms-10-cuda)<br>CUDA down to the assembly | after the common core | CUDA from indexing and coalescing through tiling, reduction, occupancy and the roofline down to SASS, then the kernel that beats the reference, and minishell | 10 |
+| [`ms-11-scale`](ms-11-scale)<br>precision, several GPUs, evaluation | after the common core | numerical precision measured, several GPUs, data and evaluation, modern C++, and CS336's systems assignment | 5 |
 
 **No estimated dates.** Two dates on this page are facts: the prep closed on
 2 October 2026, and the school starts on 9 November 2026. The rest is paced,
 not scheduled. The added layer moves at its own speed: the prep closed four
-weeks early, and the 40 measurement and inference exercises of phase 1 were
+weeks early, and the 40 measurement and inference exercises of phase 2 were
 done before the school opened. The imposed layer moves with the school's
 milestones. So a phase opens on its prerequisites rather than on a date: the
 order is fixed and the pace is not. The reasons are in
@@ -167,12 +171,13 @@ is where each one sits.
 <!-- ecole: written by carte_phases.py from the school's grades. Do not edit by hand. -->
 | Milestone | Phase | Projects |
 |---|---|---|
-| 1 to 3 | [`ms-01-inference`](ms-01-inference) | <img src="assets/badges/42/libfte-locked.svg" width="80" alt="libft, not yet validated" title="libft, not yet validated"> <img src="assets/badges/42/ft_printfe-locked.svg" width="80" alt="ft_printf, not yet validated" title="ft_printf, not yet validated"> <img src="assets/badges/42/get_next_linee-locked.svg" width="80" alt="get_next_line, not yet validated" title="get_next_line, not yet validated"> <img src="assets/badges/42/push_swape-locked.svg" width="80" alt="push_swap, not yet validated" title="push_swap, not yet validated"> |
-| 4 and 5 | [`ms-02-infrastructure`](ms-02-infrastructure) | <img src="assets/badges/python_piscine-locked.svg" width="80" alt="Python piscine, not yet validated" title="Python piscine, not yet validated"> <img src="assets/badges/42/born2beroote-locked.svg" width="80" alt="Born2beroot, not yet validated" title="Born2beroot, not yet validated"> <img src="assets/badges/42/netpracticee-locked.svg" width="80" alt="NetPractice, not yet validated" title="NetPractice, not yet validated"> <img src="assets/badges/a_maze_ing-locked.svg" width="80" alt="A-Maze-ing, not yet validated" title="A-Maze-ing, not yet validated"> <img src="assets/badges/pac_man-locked.svg" width="80" alt="Pac Man, not yet validated" title="Pac Man, not yet validated"> <img src="assets/badges/42/inceptione-locked.svg" width="80" alt="Inception, not yet validated" title="Inception, not yet validated"> |
-| 6 | [`ms-03-contribution`](ms-03-contribution) | <img src="assets/badges/call_me_maybe-locked.svg" width="80" alt="Call Me Maybe, not yet validated" title="Call Me Maybe, not yet validated"> <img src="assets/badges/rag_against_the_machine-locked.svg" width="80" alt="RAG against the machine, not yet validated" title="RAG against the machine, not yet validated"> <img src="assets/badges/codexion-locked.svg" width="80" alt="Codexion, not yet validated" title="Codexion, not yet validated"> |
-| 7 | [`ms-04-agents-reseau`](ms-04-agents-reseau) | <img src="assets/badges/fly_in-locked.svg" width="80" alt="Fly-in, not yet validated" title="Fly-in, not yet validated"> <img src="assets/badges/agent_smith-locked.svg" width="80" alt="Agent Smith, not yet validated" title="Agent Smith, not yet validated"> <img src="assets/badges/the_answer_protocol-locked.svg" width="80" alt="The Answer Protocol, not yet validated" title="The Answer Protocol, not yet validated"> |
-| 8 | [`ms-05-fin-tronc-commun`](ms-05-fin-tronc-commun) | <img src="assets/badges/42/ft_transcendencee-locked.svg" width="80" alt="ft_transcendence, not yet validated" title="ft_transcendence, not yet validated"> |
-| after the core | [`ms-06-apres-tronc`](ms-06-apres-tronc) | <img src="assets/badges/42/cppe-locked.svg" width="80" alt="C++ modules, not yet validated" title="C++ modules, not yet validated"> <img src="assets/badges/42/minishelle-locked.svg" width="80" alt="minishell, not yet validated" title="minishell, not yet validated"><br>and the school's specialisation |
+| 1 to 3 | [`ms-01-c-core`](ms-01-c-core) | <img src="assets/badges/42/libfte-locked.svg" width="80" alt="libft, not yet validated" title="libft, not yet validated"> <img src="assets/badges/42/ft_printfe-locked.svg" width="80" alt="ft_printf, not yet validated" title="ft_printf, not yet validated"> <img src="assets/badges/42/get_next_linee-locked.svg" width="80" alt="get_next_line, not yet validated" title="get_next_line, not yet validated"> <img src="assets/badges/42/push_swape-locked.svg" width="80" alt="push_swap, not yet validated" title="push_swap, not yet validated"> |
+| 4 | [`ms-02-python-sysadmin`](ms-02-python-sysadmin) | <img src="assets/badges/python_piscine-locked.svg" width="80" alt="Python piscine, not yet validated" title="Python piscine, not yet validated"> <img src="assets/badges/42/born2beroote-locked.svg" width="80" alt="Born2beroot, not yet validated" title="Born2beroot, not yet validated"> <img src="assets/badges/42/netpracticee-locked.svg" width="80" alt="NetPractice, not yet validated" title="NetPractice, not yet validated"> |
+| 5 | [`ms-04-infrastructure`](ms-04-infrastructure) | <img src="assets/badges/a_maze_ing-locked.svg" width="80" alt="A-Maze-ing, not yet validated" title="A-Maze-ing, not yet validated"> <img src="assets/badges/pac_man-locked.svg" width="80" alt="Pac Man, not yet validated" title="Pac Man, not yet validated"> <img src="assets/badges/42/inceptione-locked.svg" width="80" alt="Inception, not yet validated" title="Inception, not yet validated"> |
+| 6 | [`ms-05-contribution`](ms-05-contribution) | <img src="assets/badges/call_me_maybe-locked.svg" width="80" alt="Call Me Maybe, not yet validated" title="Call Me Maybe, not yet validated"> <img src="assets/badges/rag_against_the_machine-locked.svg" width="80" alt="RAG against the machine, not yet validated" title="RAG against the machine, not yet validated"> <img src="assets/badges/codexion-locked.svg" width="80" alt="Codexion, not yet validated" title="Codexion, not yet validated"> |
+| 7 and 8 | [`ms-06-service`](ms-06-service) | <img src="assets/badges/fly_in-locked.svg" width="80" alt="Fly-in, not yet validated" title="Fly-in, not yet validated"> <img src="assets/badges/agent_smith-locked.svg" width="80" alt="Agent Smith, not yet validated" title="Agent Smith, not yet validated"> <img src="assets/badges/the_answer_protocol-locked.svg" width="80" alt="The Answer Protocol, not yet validated" title="The Answer Protocol, not yet validated"> <img src="assets/badges/42/ft_transcendencee-locked.svg" width="80" alt="ft_transcendence, not yet validated" title="ft_transcendence, not yet validated"> |
+| after the core | [`ms-07-cpu`](ms-07-cpu) | <img src="assets/badges/42/cppe-locked.svg" width="80" alt="C++ modules, not yet validated" title="C++ modules, not yet validated"><br>after the school's specialisation |
+| after the core | [`ms-10-cuda`](ms-10-cuda) | <img src="assets/badges/42/minishelle-locked.svg" width="80" alt="minishell, not yet validated" title="minishell, not yet validated"><br>after the school's specialisation |
 <!-- /ecole -->
 
 A badge turns to colour when the school validates the project, and stays grey
@@ -196,13 +201,16 @@ modules carry their school badge above instead.
 <!-- badges: written by carte_phases.py from the graders. Do not edit by hand. -->
 | Phase | Modules |
 |---|---|
-| [Phase&nbsp;0](ms-00-prepa) | <img src="assets/badges/roadmap/py-socle.svg" width="72" alt="PYTHON FOUNDATION, earned" title="PYTHON FOUNDATION, earned"> <img src="assets/badges/roadmap/ms-maths.svg" width="72" alt="MATHS, earned" title="MATHS, earned"> <img src="assets/badges/roadmap/rte-route-l1.svg" width="72" alt="ROUTE TO L1, earned" title="ROUTE TO L1, earned"> <img src="assets/badges/roadmap/l1-livrable.svg" width="72" alt="L1 · A GPT, earned" title="L1 · A GPT, earned"> |
-| [Phase&nbsp;1](ms-01-inference) | <img src="assets/badges/roadmap/mes-performance.svg" width="72" alt="MEASUREMENT, earned" title="MEASUREMENT, earned"> <img src="assets/badges/roadmap/inf-mesure.svg" width="72" alt="INFERENCE, earned" title="INFERENCE, earned"> <img src="assets/badges/roadmap/l2-livrable-locked.svg" width="72" alt="L2 · THE CURVE, not yet" title="L2 · THE CURVE, not yet"> |
-| [Phase&nbsp;2](ms-02-infrastructure) | <img src="assets/badges/roadmap/go-bases-locked.svg" width="72" alt="GO, not yet" title="GO, not yet"> <img src="assets/badges/roadmap/ops-exploitation-locked.svg" width="72" alt="KUBERNETES, not yet" title="KUBERNETES, not yet"> <img src="assets/badges/roadmap/ops-controle-locked.svg" width="72" alt="CONTROL LAYER, not yet" title="CONTROL LAYER, not yet"> |
-| [Phase&nbsp;3](ms-03-contribution) | <img src="assets/badges/roadmap/inf-speculatif-locked.svg" width="72" alt="SPECULATIVE, not yet" title="SPECULATIVE, not yet"> <img src="assets/badges/roadmap/inf-memoire-locked.svg" width="72" alt="MEMORY, not yet" title="MEMORY, not yet"> <img src="assets/badges/roadmap/inf-vllm-locked.svg" width="72" alt="VLLM, not yet" title="VLLM, not yet"> <img src="assets/badges/roadmap/l3-livrable-locked.svg" width="72" alt="L3 · CONTRIB, not yet" title="L3 · CONTRIB, not yet"> <img src="assets/badges/roadmap/pro-entretiens-locked.svg" width="72" alt="INTERVIEWS, not yet" title="INTERVIEWS, not yet"> |
-| [Phase&nbsp;4](ms-04-agents-reseau) | <img src="assets/badges/roadmap/go-controleur-locked.svg" width="72" alt="GO CONTROLLER, not yet" title="GO CONTROLLER, not yet"> |
-| [Phase&nbsp;6](ms-06-apres-tronc) | <img src="assets/badges/roadmap/pro-stage-1-locked.svg" width="72" alt="INTERNSHIP, not yet" title="INTERNSHIP, not yet"> <img src="assets/badges/roadmap/c-moteur-inference-locked.svg" width="72" alt="C ENGINE, not yet" title="C ENGINE, not yet"> <img src="assets/badges/roadmap/c-concurrence-locked.svg" width="72" alt="CONCURRENCY, not yet" title="CONCURRENCY, not yet"> <img src="assets/badges/roadmap/cs149-parallelisme-locked.svg" width="72" alt="CS149, not yet" title="CS149, not yet"> <img src="assets/badges/roadmap/par-profilage-locked.svg" width="72" alt="PROFILING, not yet" title="PROFILING, not yet"> <img src="assets/badges/roadmap/l4-livrable-locked.svg" width="72" alt="L4 · PROFILE, not yet" title="L4 · PROFILE, not yet"> <img src="assets/badges/roadmap/gpu-competition-locked.svg" width="72" alt="GPU MODE, not yet" title="GPU MODE, not yet"> <img src="assets/badges/roadmap/cu-cuda-locked.svg" width="72" alt="CUDA, not yet" title="CUDA, not yet"> <img src="assets/badges/roadmap/tri-triton-locked.svg" width="72" alt="TRITON, not yet" title="TRITON, not yet"> <img src="assets/badges/roadmap/l5-livrable-locked.svg" width="72" alt="L5 · KERNEL, not yet" title="L5 · KERNEL, not yet"> <img src="assets/badges/roadmap/num-precision-locked.svg" width="72" alt="PRECISION, not yet" title="PRECISION, not yet"> <img src="assets/badges/roadmap/dist-multigpu-locked.svg" width="72" alt="MULTI-GPU, not yet" title="MULTI-GPU, not yet"> <img src="assets/badges/roadmap/cpp-moderne-locked.svg" width="72" alt="MODERN C++, not yet" title="MODERN C++, not yet"> <img src="assets/badges/roadmap/qua-evaluation-locked.svg" width="72" alt="EVALUATION, not yet" title="EVALUATION, not yet"> |
-| [Phase&nbsp;7](ms-07-alternance) | <img src="assets/badges/roadmap/pro-alternance-locked.svg" width="72" alt="WORK-STUDY, not yet" title="WORK-STUDY, not yet"> |
+| [Phase&nbsp;0](ms-00-foundations) | <img src="assets/badges/roadmap/py-foundations.svg" width="72" alt="PYTHON FOUNDATION, earned" title="PYTHON FOUNDATION, earned"> <img src="assets/badges/roadmap/ms-maths.svg" width="72" alt="MATHS, earned" title="MATHS, earned"> <img src="assets/badges/roadmap/rte-route-l1.svg" width="72" alt="ROUTE TO L1, earned" title="ROUTE TO L1, earned"> <img src="assets/badges/roadmap/l1-deliverable.svg" width="72" alt="L1 · A GPT, earned" title="L1 · A GPT, earned"> |
+| [Phase&nbsp;3](ms-03-inference-basics) | <img src="assets/badges/roadmap/mes-performance.svg" width="72" alt="MEASUREMENT, earned" title="MEASUREMENT, earned"> <img src="assets/badges/roadmap/inf-measure.svg" width="72" alt="INFERENCE, earned" title="INFERENCE, earned"> <img src="assets/badges/roadmap/l2-deliverable-locked.svg" width="72" alt="L2 · THE CURVE, not yet" title="L2 · THE CURVE, not yet"> |
+| [Phase&nbsp;4](ms-04-infrastructure) | <img src="assets/badges/roadmap/go-basics-locked.svg" width="72" alt="GO, not yet" title="GO, not yet"> <img src="assets/badges/roadmap/ops-operations-locked.svg" width="72" alt="KUBERNETES, not yet" title="KUBERNETES, not yet"> <img src="assets/badges/roadmap/ops-control-locked.svg" width="72" alt="CONTROL LAYER, not yet" title="CONTROL LAYER, not yet"> |
+| [Phase&nbsp;5](ms-05-contribution) | <img src="assets/badges/roadmap/inf-speculative-locked.svg" width="72" alt="SPECULATIVE, not yet" title="SPECULATIVE, not yet"> <img src="assets/badges/roadmap/inf-memory-locked.svg" width="72" alt="MEMORY, not yet" title="MEMORY, not yet"> <img src="assets/badges/roadmap/inf-vllm-locked.svg" width="72" alt="VLLM, not yet" title="VLLM, not yet"> <img src="assets/badges/roadmap/l3-deliverable-locked.svg" width="72" alt="L3 · CONTRIB, not yet" title="L3 · CONTRIB, not yet"> <img src="assets/badges/roadmap/pro-interviews-locked.svg" width="72" alt="INTERVIEWS, not yet" title="INTERVIEWS, not yet"> |
+| [Phase&nbsp;6](ms-06-service) | <img src="assets/badges/roadmap/go-controller-locked.svg" width="72" alt="GO CONTROLLER, not yet" title="GO CONTROLLER, not yet"> |
+| [Phase&nbsp;7](ms-07-cpu) | <img src="assets/badges/roadmap/c-inference-engine-locked.svg" width="72" alt="C ENGINE, not yet" title="C ENGINE, not yet"> <img src="assets/badges/roadmap/c-concurrency-locked.svg" width="72" alt="CONCURRENCY, not yet" title="CONCURRENCY, not yet"> <img src="assets/badges/roadmap/cs149-cpu-locked.svg" width="72" alt="CS149 · CPU, not yet" title="CS149 · CPU, not yet"> |
+| [Phase&nbsp;8](ms-08-profiling) | <img src="assets/badges/roadmap/par-profiling-locked.svg" width="72" alt="PROFILING, not yet" title="PROFILING, not yet"> <img src="assets/badges/roadmap/l4-deliverable-locked.svg" width="72" alt="L4 · PROFILE, not yet" title="L4 · PROFILE, not yet"> <img src="assets/badges/roadmap/gpu-competition-locked.svg" width="72" alt="GPU MODE, not yet" title="GPU MODE, not yet"> |
+| [Phase&nbsp;9](ms-09-kernel) | <img src="assets/badges/roadmap/cs149-gpu-locked.svg" width="72" alt="CS149 · GPU, not yet" title="CS149 · GPU, not yet"> <img src="assets/badges/roadmap/tri-triton-locked.svg" width="72" alt="TRITON, not yet" title="TRITON, not yet"> |
+| [Phase&nbsp;10](ms-10-cuda) | <img src="assets/badges/roadmap/cu-cuda-locked.svg" width="72" alt="CUDA, not yet" title="CUDA, not yet"> <img src="assets/badges/roadmap/l5-deliverable-locked.svg" width="72" alt="L5 · KERNEL, not yet" title="L5 · KERNEL, not yet"> |
+| [Phase&nbsp;11](ms-11-scale) | <img src="assets/badges/roadmap/num-precision-locked.svg" width="72" alt="PRECISION, not yet" title="PRECISION, not yet"> <img src="assets/badges/roadmap/dist-multigpu-locked.svg" width="72" alt="MULTI-GPU, not yet" title="MULTI-GPU, not yet"> <img src="assets/badges/roadmap/cpp-modern-locked.svg" width="72" alt="MODERN C++, not yet" title="MODERN C++, not yet"> <img src="assets/badges/roadmap/qua-evaluation-locked.svg" width="72" alt="EVALUATION, not yet" title="EVALUATION, not yet"> |
 <!-- /badges -->
 
 ## How it is built
@@ -237,18 +245,18 @@ roadmap, are in [`DECISIONS.md`](DECISIONS.md).
 - **[The maths](MATHS.md)**: 20 exercises in three modules, in plain Python.
   Linear algebra up to a 2D transformation engine, probability held against
   closed forms, and statistics that count their own error rate.
-- **[Tensor Puzzles](ms-00-prepa/rte-01-puzzles)**: Sasha Rush's twenty-one
+- **[Tensor Puzzles](ms-00-foundations/rte-01-puzzles)**: Sasha Rush's twenty-one
   puzzles, each solved in one expression.
-- **[Chapters 2 to 5 of the route](ms-00-prepa/rte-route-l1)**: answers to
+- **[Chapters 2 to 5 of the route](ms-00-foundations/rte-route-l1)**: answers to
   Raschka's book, each with tests that assert what its chapter states.
-- **[L1, a GPT trained on Jules Verne](ms-00-prepa/l1-01-gpt-corpus)**: 164,065
+- **[L1, a GPT trained on Jules Verne](ms-00-foundations/l1-01-gpt-corpus)**: 164,065
   parameters, attention written by hand, trained in 69 seconds on a laptop
   CPU. Its dev loss is 1.7480, against 2.3928 for a counted bigram. The
   write-up replays from its folder, the weights are in
   [a release](https://github.com/maximecoia/learning_tree-ML-systems/releases/tag/l1-01-gpt-corpus-v1),
-  and its [acceptance test](ms-00-prepa/l1-01-gpt-corpus/verifier.py) was
+  and its [acceptance test](ms-00-foundations/l1-01-gpt-corpus/verifier.py) was
   written before the model.
-- **[Measurement and measured inference](ms-01-inference/README.md#what-to-do-in-order)**:
+- **[Measurement and measured inference](ms-03-inference-basics/README.md#what-to-do-in-order)**:
   40 exercises in ten sub-modules, from a stopwatch that ignores warm-up to the
   point where a served model breaks under load.
 
@@ -305,37 +313,40 @@ PYTHON.md                  the Python foundation, exercise by exercise
 README.md                  this page: what ML Systems is, the roadmap, and where it stands
 assets/                    the roadmap line and the badges: the 2026 school projects', the roadmap's own, and the script that draws them
 tools/                     the checks this repository can run on itself
-ms-00-prepa/               the prep, C and Python, closed on 2 October 2026
+ms-00-foundations/         the bases, C, Python and maths, closed on 2 October 2026
     README.md              its sub-modules in the order of the work, and their state
     py-01-basics/          correct answers out of input you do not control
     py-02-advanced/        types that make the wrong answer unrepresentable
-    py-03-livrer/          the result, installable and on the PATH
-    mth-01-algebre/        vectors and matrices by hand, before any library
-    mth-02-probas/         a simulator held against its closed forms
-    mth-03-statistiques/   whether two series really differ, and how often that is wrong
+    py-03-ship/            the result, installable and on the PATH
+    mth-01-algebra/        vectors and matrices by hand, before any library
+    mth-02-probability/    a simulator held against its closed forms
+    mth-03-statistics/     whether two series really differ, and how often that is wrong
     rte-01-puzzles/        Sasha Rush's twenty-one puzzles, solved and credited
     l1-01-gpt-corpus/      L1: the GPT, its training on Jules Verne, and its acceptance test
     rte-route-l1/          the route's chapters, answers to Raschka's book
-ms-01-inference/           graded C, measured inference, in progress
+ms-01-c-core/              the graded C of the common core, its page only
+ms-03-inference-basics/    measured inference, the basics, in progress
     README.md              its sub-modules in the order of the work, and their state
-    mes-01-chronometre/    a function timed without being fooled by noise or warm-up
-    mes-02-grandeurs/      orders of magnitude, estimated before any code
+    mes-01-stopwatch/      a function timed without being fooled by noise or warm-up
+    mes-02-magnitudes/     orders of magnitude, estimated before any code
     mes-03-profiler/       the costly function found, and the fix proven
-    inf-01-servir/         an inference engine queried and timed under a written protocol
+    inf-01-serve/          an inference engine queried and timed under a written protocol
     inf-02-prefill-decode/ prefill and decode told apart, and a cost model from them
     inf-03-llama/          RMSNorm, SwiGLU and RoPE, through CS336's public suite
-    inf-04-cache-kv/       what the KV cache saves in time and costs in memory
-    inf-05-quantifier/     reduced precision, its speed against its perplexity
-    inf-06-harnais/        N requests in flight, and figures no trap can skew
+    inf-04-kv-cache/       what the KV cache saves in time and costs in memory
+    inf-05-quantize/       reduced precision, its speed against its perplexity
+    inf-06-harness/        N requests in flight, and figures no trap can skew
     inf-07-saturation/     the breaking point, and the physical limit that sets it
-ms-02-infrastructure/      Python, administration, the way in, its page only
-ms-03-contribution/        the school's AI projects, entering vLLM, its page only
-ms-04-agents-reseau/       agents, network, routing, its page only
-ms-05-fin-tronc-commun/    the end of the common core, its page only
-ms-06-apres-tronc/         first internship, then what waited, after the common core
+ms-04-infrastructure/      school and the front door, its page only
+ms-05-contribution/        the school's AI projects, entering vLLM, its page only
+ms-06-service/             agents, network, the service, its page only
+ms-07-cpu/                 the C engine, parallelism on CPU, after the common core
     README.md              its sub-modules in the order of the work, and their state
-    c-06-moteur/           the inference engine in C, its first step written ahead
-ms-07-alternance/          first job, or work-study and the title, its page only
+    c-06-engine/           the inference engine in C, its first step written ahead
+ms-08-profiling/           profiling, predict then measure, its page only
+ms-09-kernel/              the first kernel, in CUDA and Triton, its page only
+ms-10-cuda/                CUDA down to the assembly, its page only
+ms-11-scale/               precision, several GPUs, evaluation, its page only
 ```
 <!-- /arbre -->
 
@@ -347,8 +358,8 @@ Sasha Rush, [Tensor Puzzles](https://github.com/srush/Tensor-Puzzles).
 
 Further on: Stanford CS336, *Language Modeling from Scratch*
 ([`stanford-cs336`](https://github.com/stanford-cs336)). Its first assignment
-grades three pieces of `ms-01-inference`, and its second is planned in
-`ms-06-apres-tronc`.
+grades three pieces of `ms-03-inference-basics`, and its second is planned in
+`ms-11-scale`.
 
 The road that was taken off, [described here](DECISIONS.md#zero-to-hero-and-why-it-left):
 the Zero to Hero lectures, notebooks and datasets are Andrej Karpathy's, under

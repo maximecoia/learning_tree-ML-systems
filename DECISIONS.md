@@ -15,6 +15,7 @@ opinion, and this repository tries not to publish those.
 8. [Why a number follows the order](#why-a-number-follows-the-order)
 9. [The school first, the rest grafted onto it](#the-school-first-the-rest-grafted-onto-it)
 10. [Why the roadmap has no dates](#why-the-roadmap-has-no-dates)
+11. [Why a phase is named by what it holds](#why-a-phase-is-named-by-what-it-holds)
 
 Each section is dated. Where a plan of that day changed later, the section
 says so.
@@ -169,7 +170,7 @@ HIP, is reasoning and not an API.
 **What changed on 2026-10-12.** The rule still holds, but no longer during the
 common core. With about five and a half hours a week outside school, no GPU
 work grafts onto a school project, so the competition moved to
-`ms-06-apres-tronc` with the rest of it. Its place there is still a floor and
+`ms-06-apres-tronc`, now `ms-06-profilage`, with the rest of it. Its place there is still a floor and
 not a date: it is taken on remote GPUs as soon as the hours come back. The
 measurement above is also what the grafts of the [school-first
 rule](#the-school-first-the-rest-grafted-onto-it) rest on.
@@ -397,3 +398,130 @@ What could be wrong: a reader looking for when I can start an internship finds
 no date here. The plan still keeps an estimate for the end of the core, because
 money and applications depend on it. It is simply not drawn as a schedule, and
 a recruiter gets it by asking.
+
+## Why a phase is named by what it holds
+
+Until 2026-11-02 the phases after the common core were named by when they
+come: « the end of the common core », « after the common core », « work-study ».
+The first five name what they hold, inference, infrastructure, contribution.
+A name that only says when tells a reader nothing about the work, and
+`ms-06-apres-tronc` held two things that have nothing in common: the first
+internship with the school's specialisation, then 42 sub-modules of C, C++ and
+GPU work that wait behind them.
+
+So that phase was split in two, and the names now say what each phase holds.
+The folders moved with them.
+
+| Before | After |
+|---|---|
+| `ms-05-fin-tronc-commun` | `ms-05-service`, the last imposed project, served and monitored |
+| `ms-06-apres-tronc`, first part | `ms-06-stage`, the first internship and the specialisation |
+| `ms-06-apres-tronc`, second part | `ms-07-gpu`, from the C engine to the GPU kernel |
+| `ms-07-alternance` | `ms-08-premier-poste`, the first job, or work-study |
+
+What could be wrong: a note written before 2026-11-02 that says `ms-06` means
+both of today's `ms-06-stage` and `ms-07-gpu`, and one that says `ms-07` means
+`ms-08-premier-poste`.
+
+## Why the roadmap holds competences, not jobs
+
+The same day, the split went further. Two of the nine phases were an
+internship and a first job. Both follow from the roadmap; neither is a
+competence, and neither closes on a test the work alone can pass, since an
+offer depends on someone else. They left the phases. Their rules stay in the
+private plan, and interview preparation stays in `ms-03-contribution`.
+
+`ms-07-gpu` held 44 sub-modules with no step in between, too many to steer.
+It is now five phases, each closing on something that can be checked: the C
+engine and parallelism on CPU, profiling, the first kernel, CUDA down to the
+assembly, then precision, several GPUs and evaluation. CS149 is split the same
+way, its CPU half in `ms-05-cpu` and its GPU half in `ms-07-kernel`. The two
+agent and service phases became one, paced by school milestones 7 and 8, and
+the prep is now called the bases.
+
+| Before | After |
+|---|---|
+| `ms-00-prepa` | `ms-00-bases`, C, Python and maths |
+| `ms-04-agents-reseau` and `ms-05-service` | `ms-04-service`, agents, network, the service |
+| `ms-06-stage` | removed, an outcome and not a phase |
+| `ms-07-gpu` | `ms-05-cpu`, `ms-06-profilage`, `ms-07-kernel`, `ms-08-cuda`, `ms-09-echelle` |
+| `ms-08-premier-poste` | removed, an outcome and not a phase |
+
+No sub-module changed name or order. The roadmap has ten phases, numbered 0 to
+9, and 96 sub-modules, two of them quizzes.
+
+What could be wrong: a note written before 2026-11-02 that says `ms-05` to
+`ms-08` means the old split, and four of the five new phases have no test of
+their own yet.
+
+
+## Why the names are in English
+
+Right after, every French name left the roadmap. Three phases, 43
+sub-modules and 22 modules were renamed, so a path on this page reads in
+English: `ms-06-profiling/par-04-gap`, not `ms-06-profilage/par-04-trou`.
+`ms-00-bases` became `ms-00-foundations`. Names that come from 42, libft,
+push_swap, NetPractice or the `t42-*` projects, were already English and stay.
+
+| Phase before | After |
+|---|---|
+| `ms-00-bases` | `ms-00-foundations` |
+| `ms-06-profilage` | `ms-06-profiling` |
+| `ms-09-echelle` | `ms-09-scale` |
+
+The sub-module and module tables live in the private plan, amendment 51.
+Nothing changed order, and the counts hold: ten phases, 96 sub-modules.
+
+What could be wrong: `c-tronc-milestone1-3` keeps its name for now, and the
+entries above keep the names they had when written.
+
+
+## Why the graded C is a phase of its own
+
+Phase 1 used to mix two kinds of proof. The school's C projects, libft,
+ft_printf, get_next_line and push_swap, are proven when the campus intra
+validates them. The inference work is proven by its graders. A tick on this
+page needs a proof, so the phase was split in two, and the C comes first.
+
+| Phase before | After |
+|---|---|
+| `ms-01-inference`, the C | `ms-01-c-core` |
+| `ms-01-inference`, the rest | `ms-02-inference-basics` |
+| `ms-02-infrastructure` … `ms-09-scale` | `ms-03-infrastructure` … `ms-10-scale` |
+
+The C phase is ticked only once the intra validates each project. The second
+phase is named `inference-basics` on purpose: inference comes back later, in
+`ms-04-contribution`, `ms-05-service` and the GPU phases, and a name like `ms-02-inference` would
+claim it all. The module group `c-tronc-milestone1-3` became
+`c-core-milestone1-3`. The roadmap now has eleven phases, numbered 0 to 10,
+and the same 96 sub-modules.
+
+What could be wrong: L2 is not validated yet, so `ms-02-inference-basics`
+stays open while `ms-03-infrastructure` starts on 9 November 2026, at the
+start of the school term. Two open phases at once blur the "in progress"
+line.
+
+
+## Why Python comes before inference
+
+L2 is written in Python, and the school's Python piscine is where Maxime
+really learns Python. So school milestone 4 became a phase of its own,
+`ms-02-python-sysadmin`: the Python piscine, Born2beroot and NetPractice,
+ticked only once the campus intra validates them. Measured inference and L2
+come after it.
+
+| Phase before | After |
+|---|---|
+| `ms-02-inference-basics` | `ms-03-inference-basics` |
+| `ms-03-infrastructure`, the piscine, Born2beroot, NetPractice | `ms-02-python-sysadmin` |
+| `ms-03-infrastructure`, the rest | `ms-04-infrastructure` |
+| `ms-04-contribution` … `ms-10-scale` | `ms-05-contribution` … `ms-11-scale` |
+
+The ten sub-modules already green stay green: their theory matters more than
+their code. L2 is built with tutoring in levels, redone alone, then defended
+without the code. The roadmap now has twelve phases, numbered 0 to 11, and
+the same 96 sub-modules.
+
+What could be wrong: `ms-03-inference-basics` stays the phase in progress
+while the phase before it waits for the intra. If the piscine runs long, L2
+moves back with it.
