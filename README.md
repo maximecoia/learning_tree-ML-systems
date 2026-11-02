@@ -41,11 +41,11 @@ checks that can fail, and a write-up of what each decision cost.
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
-Phase 1, [`ms-01-inference`](ms-01-inference), is the one in progress: **45 of 46 graded exercises** pass. It is paced by school milestones 1 to 3; [`ms-00-prepa`](ms-00-prepa) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, and [the phase page](ms-01-inference/README.md#what-to-do-in-order) lists the work in order with the next step marked.
+Phase 1, [`ms-01-inference`](ms-01-inference), is the one in progress: **40 of 46 graded exercises** pass. It is paced by school milestones 1 to 3; [`ms-00-prepa`](ms-00-prepa) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-01-inference/README.md#what-to-do-in-order) lists the work in order with the next step marked.
 
 | Track | State | |
 |---|---|---|
-| The C of the common core, milestones 1 to 3 | 5 of 6 exercises, kept out of this repository | [below](#what-is-not-here) |
+| The C of the common core, milestones 1 to 3 | 0 of 4 projects validated by the school · 5 of 6 exercises done ahead, kept out of this repository | [below](#what-is-not-here) |
 | Measuring performance | ✓ 16 of 16 exercises, complete | [the phase page](ms-01-inference/README.md#what-to-do-in-order) |
 | Measured inference | ✓ 24 of 24 exercises, complete | [the phase page](ms-01-inference/README.md#what-to-do-in-order) |
 | L2, the throughput and latency curve | a person grades it, not a terminal | [the phase page](ms-01-inference/README.md#what-to-do-in-order) |
@@ -131,13 +131,13 @@ L1 was published on 1 October 2026 and validated on 2 October 2026.
 <!-- avancement: written by carte_phases.py from the graders. Do not edit by hand. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/roadmap-dark.svg">
-  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-prepa, closed on 2 Oct 2026; ms-01-inference, 45 of 46 exercises; ms-02-infrastructure, milestones 4 and 5; ms-03-contribution, milestone 6; ms-04-agents-reseau, milestone 7; ms-05-fin-tronc-commun, milestone 8; ms-06-apres-tronc, after the core; ms-07-alternance, after the internship.">
+  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-prepa, closed on 2 Oct 2026; ms-01-inference, 40 of 46 exercises; ms-02-infrastructure, milestones 4 and 5; ms-03-contribution, milestone 6; ms-04-agents-reseau, milestone 7; ms-05-fin-tronc-commun, milestone 8; ms-06-apres-tronc, after the core; ms-07-alternance, after the internship.">
 </picture>
 <!-- /avancement -->
 
 | Phase | Paced by | What it buys | Sub-modules |
 |---|---|---|---|
-| [`ms-00-prepa`](ms-00-prepa)<br>the prep, C and Python | before the school | enter the school with the libft done and a GPT trained by hand | 9 |
+| [`ms-00-prepa`](ms-00-prepa)<br>the prep, C and Python | before the school | enter the school with the libft practised and a GPT trained by hand | 9 |
 | **[`ms-01-inference`](ms-01-inference)**<br>graded C, measured inference | school milestones 1 to 3 | the graded C of milestones 1 to 3, and the saturation curve of an unknown inference server produced in half a day | 15 |
 | [`ms-02-infrastructure`](ms-02-infrastructure)<br>Python, administration, the way in | school milestones 4 and 5 | milestones 4 and 5, then the Inception stack ported to Kubernetes, serving the L2 server with its metrics in Prometheus, Go, and the inference control layer on simulated servers | 9 |
 | [`ms-03-contribution`](ms-03-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane, and interview preparation | 13 |
@@ -164,20 +164,24 @@ The school's projects are the imposed layer of the roadmap. Their code stays
 out of this repository, for the reason given [below](#what-is-not-here). This
 is where each one sits.
 
+<!-- ecole: written by carte_phases.py from the school's grades. Do not edit by hand. -->
 | Milestone | Phase | Projects |
 |---|---|---|
-| 1 to 3 | [`ms-01-inference`](ms-01-inference) | <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/libfte.png" width="80" alt="libft" title="libft"> <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/ft_printfe.png" width="80" alt="ft_printf" title="ft_printf"> <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/get_next_linee.png" width="80" alt="get_next_line" title="get_next_line"> <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/push_swape.png" width="80" alt="push_swap" title="push_swap"> |
-| 4 and 5 | [`ms-02-infrastructure`](ms-02-infrastructure) | <img src="assets/badges/python_piscine.svg" width="80" alt="Python piscine" title="Python piscine"> <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/born2beroote.png" width="80" alt="Born2beroot" title="Born2beroot"> <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/netpracticee.png" width="80" alt="NetPractice" title="NetPractice"> <img src="assets/badges/a_maze_ing.svg" width="80" alt="A-Maze-ing" title="A-Maze-ing"> <img src="assets/badges/pac_man.svg" width="80" alt="Pac Man" title="Pac Man"> <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/inceptione.png" width="80" alt="Inception" title="Inception"> |
-| 6 | [`ms-03-contribution`](ms-03-contribution) | <img src="assets/badges/call_me_maybe.svg" width="80" alt="Call Me Maybe" title="Call Me Maybe"> <img src="assets/badges/rag_against_the_machine.svg" width="80" alt="RAG against the machine" title="RAG against the machine"> <img src="assets/badges/codexion.svg" width="80" alt="Codexion" title="Codexion"> |
-| 7 | [`ms-04-agents-reseau`](ms-04-agents-reseau) | <img src="assets/badges/fly_in.svg" width="80" alt="Fly-in" title="Fly-in"> <img src="assets/badges/agent_smith.svg" width="80" alt="Agent Smith" title="Agent Smith"> <img src="assets/badges/the_answer_protocol.svg" width="80" alt="The Answer Protocol" title="The Answer Protocol"> |
-| 8 | [`ms-05-fin-tronc-commun`](ms-05-fin-tronc-commun) | <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/ft_transcendencee.png" width="80" alt="ft_transcendence" title="ft_transcendence"> |
-| after the core | [`ms-06-apres-tronc`](ms-06-apres-tronc) | <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/cppe.png" width="80" alt="C++ modules" title="C++ modules"> <img src="https://raw.githubusercontent.com/ayogun/42-project-badges/5ce20428f97472f681ca05559d2aaeb0d41de2fb/badges/minishelle.png" width="80" alt="minishell" title="minishell"><br>and the school's specialisation |
+| 1 to 3 | [`ms-01-inference`](ms-01-inference) | <img src="assets/badges/42/libfte-locked.svg" width="80" alt="libft, not yet validated" title="libft, not yet validated"> <img src="assets/badges/42/ft_printfe-locked.svg" width="80" alt="ft_printf, not yet validated" title="ft_printf, not yet validated"> <img src="assets/badges/42/get_next_linee-locked.svg" width="80" alt="get_next_line, not yet validated" title="get_next_line, not yet validated"> <img src="assets/badges/42/push_swape-locked.svg" width="80" alt="push_swap, not yet validated" title="push_swap, not yet validated"> |
+| 4 and 5 | [`ms-02-infrastructure`](ms-02-infrastructure) | <img src="assets/badges/python_piscine-locked.svg" width="80" alt="Python piscine, not yet validated" title="Python piscine, not yet validated"> <img src="assets/badges/42/born2beroote-locked.svg" width="80" alt="Born2beroot, not yet validated" title="Born2beroot, not yet validated"> <img src="assets/badges/42/netpracticee-locked.svg" width="80" alt="NetPractice, not yet validated" title="NetPractice, not yet validated"> <img src="assets/badges/a_maze_ing-locked.svg" width="80" alt="A-Maze-ing, not yet validated" title="A-Maze-ing, not yet validated"> <img src="assets/badges/pac_man-locked.svg" width="80" alt="Pac Man, not yet validated" title="Pac Man, not yet validated"> <img src="assets/badges/42/inceptione-locked.svg" width="80" alt="Inception, not yet validated" title="Inception, not yet validated"> |
+| 6 | [`ms-03-contribution`](ms-03-contribution) | <img src="assets/badges/call_me_maybe-locked.svg" width="80" alt="Call Me Maybe, not yet validated" title="Call Me Maybe, not yet validated"> <img src="assets/badges/rag_against_the_machine-locked.svg" width="80" alt="RAG against the machine, not yet validated" title="RAG against the machine, not yet validated"> <img src="assets/badges/codexion-locked.svg" width="80" alt="Codexion, not yet validated" title="Codexion, not yet validated"> |
+| 7 | [`ms-04-agents-reseau`](ms-04-agents-reseau) | <img src="assets/badges/fly_in-locked.svg" width="80" alt="Fly-in, not yet validated" title="Fly-in, not yet validated"> <img src="assets/badges/agent_smith-locked.svg" width="80" alt="Agent Smith, not yet validated" title="Agent Smith, not yet validated"> <img src="assets/badges/the_answer_protocol-locked.svg" width="80" alt="The Answer Protocol, not yet validated" title="The Answer Protocol, not yet validated"> |
+| 8 | [`ms-05-fin-tronc-commun`](ms-05-fin-tronc-commun) | <img src="assets/badges/42/ft_transcendencee-locked.svg" width="80" alt="ft_transcendence, not yet validated" title="ft_transcendence, not yet validated"> |
+| after the core | [`ms-06-apres-tronc`](ms-06-apres-tronc) | <img src="assets/badges/42/cppe-locked.svg" width="80" alt="C++ modules, not yet validated" title="C++ modules, not yet validated"> <img src="assets/badges/42/minishelle-locked.svg" width="80" alt="minishell, not yet validated" title="minishell, not yet validated"><br>and the school's specialisation |
+<!-- /ecole -->
 
-A badge names a project, not a grade. The school grades from 9 November 2026,
-and [the counters above](#where-the-work-stands) say where each project stands.
-The badges come from
+A badge turns to colour when the school validates the project, and stays grey
+until then. Work done ahead does not count: the school grades from 9 November
+2026, and [the counters above](#where-the-work-stands) say where each project
+stands. The badges come from
 [ayogun/42-project-badges](https://github.com/ayogun/42-project-badges), drawn
-for 42 São Paulo. That collection predates the 2026 common core, so its nine
+for 42 São Paulo, and are kept in [`assets/badges/42`](assets/badges/42) under
+their MIT licence. That collection predates the 2026 common core, so its nine
 new projects have no badge there. Theirs are home-made, in the same shape, by
 [`assets/badges/draw.py`](assets/badges/draw.py).
 
@@ -192,7 +196,7 @@ modules carry their school badge above instead.
 <!-- badges: written by carte_phases.py from the graders. Do not edit by hand. -->
 | Phase | Modules |
 |---|---|
-| [Phase&nbsp;0](ms-00-prepa) | <img src="assets/badges/roadmap/py-socle.svg" width="72" alt="PYTHON SOCLE, earned" title="PYTHON SOCLE, earned"> <img src="assets/badges/roadmap/ms-maths.svg" width="72" alt="MATHS, earned" title="MATHS, earned"> <img src="assets/badges/roadmap/rte-route-l1.svg" width="72" alt="ROUTE TO L1, earned" title="ROUTE TO L1, earned"> <img src="assets/badges/roadmap/l1-livrable.svg" width="72" alt="L1 · A GPT, earned" title="L1 · A GPT, earned"> |
+| [Phase&nbsp;0](ms-00-prepa) | <img src="assets/badges/roadmap/py-socle.svg" width="72" alt="PYTHON FOUNDATION, earned" title="PYTHON FOUNDATION, earned"> <img src="assets/badges/roadmap/ms-maths.svg" width="72" alt="MATHS, earned" title="MATHS, earned"> <img src="assets/badges/roadmap/rte-route-l1.svg" width="72" alt="ROUTE TO L1, earned" title="ROUTE TO L1, earned"> <img src="assets/badges/roadmap/l1-livrable.svg" width="72" alt="L1 · A GPT, earned" title="L1 · A GPT, earned"> |
 | [Phase&nbsp;1](ms-01-inference) | <img src="assets/badges/roadmap/mes-performance.svg" width="72" alt="MEASUREMENT, earned" title="MEASUREMENT, earned"> <img src="assets/badges/roadmap/inf-mesure.svg" width="72" alt="INFERENCE, earned" title="INFERENCE, earned"> <img src="assets/badges/roadmap/l2-livrable-locked.svg" width="72" alt="L2 · THE CURVE, not yet" title="L2 · THE CURVE, not yet"> |
 | [Phase&nbsp;2](ms-02-infrastructure) | <img src="assets/badges/roadmap/go-bases-locked.svg" width="72" alt="GO, not yet" title="GO, not yet"> <img src="assets/badges/roadmap/ops-exploitation-locked.svg" width="72" alt="KUBERNETES, not yet" title="KUBERNETES, not yet"> <img src="assets/badges/roadmap/ops-controle-locked.svg" width="72" alt="CONTROL LAYER, not yet" title="CONTROL LAYER, not yet"> |
 | [Phase&nbsp;3](ms-03-contribution) | <img src="assets/badges/roadmap/inf-speculatif-locked.svg" width="72" alt="SPECULATIVE, not yet" title="SPECULATIVE, not yet"> <img src="assets/badges/roadmap/inf-memoire-locked.svg" width="72" alt="MEMORY, not yet" title="MEMORY, not yet"> <img src="assets/badges/roadmap/inf-vllm-locked.svg" width="72" alt="VLLM, not yet" title="VLLM, not yet"> <img src="assets/badges/roadmap/l3-livrable-locked.svg" width="72" alt="L3 · CONTRIB, not yet" title="L3 · CONTRIB, not yet"> <img src="assets/badges/roadmap/pro-entretiens-locked.svg" width="72" alt="INTERVIEWS, not yet" title="INTERVIEWS, not yet"> |
@@ -228,7 +232,7 @@ roadmap, are in [`DECISIONS.md`](DECISIONS.md).
 
 ## What is already here
 
-- **[The Python socle](PYTHON.md)**: 26 exercises in three modules, from input
+- **[The Python foundation](PYTHON.md)**: 26 exercises in three modules, from input
   you do not control to a command installed on the PATH.
 - **[The maths](MATHS.md)**: 20 exercises in three modules, in plain Python.
   Linear algebra up to a 2D transformation engine, probability held against
@@ -297,7 +301,7 @@ One folder per phase, and inside it one folder per sub-module.
 DECISIONS.md               the decisions that changed the roadmap, with their evidence
 LICENSE                    MIT, and the credits owed are in Sources and licence below
 MATHS.md                   the maths, module by module, and what they measured
-PYTHON.md                  the Python socle, exercise by exercise
+PYTHON.md                  the Python foundation, exercise by exercise
 README.md                  this page: what ML Systems is, the roadmap, and where it stands
 assets/                    the roadmap line and the badges: the 2026 school projects', the roadmap's own, and the script that draws them
 tools/                     the checks this repository can run on itself
