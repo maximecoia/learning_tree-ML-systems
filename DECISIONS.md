@@ -335,9 +335,11 @@ project, with its metrics in Prometheus and its curve replayed under load. The
 first step after the core is an internship at a serving or infrastructure
 employer. Since 2026-10-19 the roadmap has two ends: the first job, if the
 internship turns into one, and otherwise two years of work-study toward 42's
-level 7 title. The school's specialisation, which leads to the level that
-work-study requires, now comes right after the internship instead of waiting
-behind the deferred modules.
+level 7 title. The school's specialisation now comes right after the internship
+instead of waiting behind the deferred modules. Since 2026-11-22, under the
+school's 42next rules, that title asks for no level: it asks for two full-time
+work experiences, and the internship counts as the first, the work-study as the
+second.
 
 The contribution now opens with the school's retrieval project, whose index of
 the vLLM repository is the map a first contributor needs, and its target widens
