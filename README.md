@@ -164,9 +164,9 @@ sub-modules in the order of the work and the state of each.
 
 ## The 42 common core
 
-The school's projects are the imposed layer of the roadmap. Their code stays
-out of this repository, for the reason given [below](#what-is-not-here). This
-is where each one sits.
+The school's projects are the imposed layer of the roadmap. A project's code
+comes here only once the school validates it, as handed in, for the reason
+given [below](#what-is-not-here). This is where each one sits.
 
 <!-- ecole: written by carte_phases.py from the school's grades. Do not edit by hand. -->
 | Milestone | Phase | Projects |
@@ -271,11 +271,13 @@ compile time.
 
 ## What is not here
 
-**The 42 subjects.** The libft and the projects that follow it are the school's
-subjects. Publishing a solution to one is against its charter. This repository
-is also the tree the grader reads, so finishing one here would publish it by
-accident. The `.gitignore` refuses them by name, from the curriculum's own
-list. What is built on top of them, like the C inference engine, lands here.
+**The 42 work in progress.** The subject PDFs are the school's and stay out.
+A project's code comes in only after the school validates it, byte for byte
+as handed in, and the step folders that led to it stay out. This repository
+is also the tree the grader reads, so unfinished work here would go public by
+accident. The `.gitignore` refuses it by name, from the curriculum's own
+list. What is built on top of the projects, like the C inference engine,
+lands here.
 
 **Other people's assignments.** The book, its corpus and CS336 stay in their
 own repositories. Only my answers to them are here, credited below.
