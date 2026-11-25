@@ -22,8 +22,8 @@ first? What does a change actually buy? An inference server, a scheduler, a
 cache or a kernel decides whether a model is usable at all.
 
 This repository is the public trace of a roadmap toward that field. The roadmap
-runs alongside the common core of the 42 school. It has ten
-phases, numbered 0 to 9 like their folders, from the bases before the school
+runs alongside the common core of the 42 school. It has twelve
+phases, numbered 0 to 11 like their folders, from the bases before the school
 to inference across several GPUs. Each phase names a competence; an internship
 or a first job follows from them and is not a phase. It aims at three results a reader can
 check from outside:
@@ -42,7 +42,7 @@ checks that can fail, and a write-up of what each decision cost.
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
-Phase 3, [`ms-03-inference-basics`](ms-03-inference-basics), is the one in progress: **40 of 40 graded exercises** pass. It is paced by Maxime, after the Python piscine; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) lists the work in order with the next step marked.
+Phase 3, [`ms-03-inference-basics`](ms-03-inference-basics), is the one in progress: **40 of 40 graded exercises** pass. It is paced by Maxime, L2 after the Python piscine; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) lists the work in order with the next step marked.
 
 | Track | State | |
 |---|---|---|
@@ -140,7 +140,7 @@ L1 was published on 1 October 2026 and validated on 2 October 2026.
 | [`ms-00-foundations`](ms-00-foundations)<br>the bases, Python and maths | before the school | enter the school with a GPT trained by hand | 8 |
 | [`ms-01-c-core`](ms-01-c-core)<br>the graded C of the common core | school milestones 1 to 3 | libft, ft_printf, get_next_line and push_swap, ticked here once the school's intra validates them | 4 |
 | [`ms-02-python-sysadmin`](ms-02-python-sysadmin)<br>Python, administration, network | school milestone 4 | the Python piscine, Born2beroot and NetPractice, ticked here once the school's intra validates them | 3 |
-| **[`ms-03-inference-basics`](ms-03-inference-basics)**<br>measured inference, the basics | Maxime, after the Python piscine | the saturation curve of an unknown inference server produced in half a day | 11 |
+| **[`ms-03-inference-basics`](ms-03-inference-basics)**<br>measured inference, the basics | Maxime, L2 after the Python piscine | the saturation curve of an unknown inference server produced in half a day | 11 |
 | [`ms-04-infrastructure`](ms-04-infrastructure)<br>school and the front door | school milestone 5 | milestone 5, then the Inception stack ported to Kubernetes, serving the L2 server with its metrics in Prometheus, Go, and the inference control layer on simulated servers | 6 |
 | [`ms-05-contribution`](ms-05-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane, and interview preparation | 13 |
 | [`ms-06-service`](ms-06-service)<br>agents, network, the service | school milestones 7 and 8 | milestones 7 and 8, with the cost per million tokens of every model in Agent Smith's report, a Kubernetes controller in Go, then the last imposed project, crossed fast, taking its serving and monitoring part | 5 |
@@ -151,9 +151,9 @@ L1 was published on 1 October 2026 and validated on 2 October 2026.
 | [`ms-11-scale`](ms-11-scale)<br>precision, several GPUs, evaluation | after the common core | numerical precision measured, several GPUs, data and evaluation, modern C++, and CS336's systems assignment | 5 |
 
 **No estimated dates.** Two dates on this page are facts: the prep closed on
-2 October 2026, and the school starts on 9 November 2026. The rest is paced,
+2 October 2026, and the school started on 9 November 2026. The rest is paced,
 not scheduled. The added layer moves at its own speed: the prep closed four
-weeks early, and the 40 measurement and inference exercises of phase 2 were
+weeks early, and the 40 measurement and inference exercises of phase 3 were
 done before the school opened. The imposed layer moves with the school's
 milestones. So a phase opens on its prerequisites rather than on a date: the
 order is fixed and the pace is not. The reasons are in
@@ -164,9 +164,9 @@ sub-modules in the order of the work and the state of each.
 
 ## The 42 common core
 
-The school's projects are the imposed layer of the roadmap. Their code stays
-out of this repository, for the reason given [below](#what-is-not-here). This
-is where each one sits.
+The school's projects are the imposed layer of the roadmap. A project's code
+comes here only once the school validates it, as handed in, for the reason
+given [below](#what-is-not-here). This is where each one sits.
 
 <!-- ecole: written by carte_phases.py from the school's grades. Do not edit by hand. -->
 | Milestone | Phase | Projects |
@@ -271,11 +271,13 @@ compile time.
 
 ## What is not here
 
-**The 42 subjects.** The libft and the projects that follow it are the school's
-subjects. Publishing a solution to one is against its charter. This repository
-is also the tree the grader reads, so finishing one here would publish it by
-accident. The `.gitignore` refuses them by name, from the curriculum's own
-list. What is built on top of them, like the C inference engine, lands here.
+**The 42 work in progress.** The subject PDFs are the school's and stay out.
+A project's code comes in only after the school validates it, byte for byte
+as handed in, and the step folders that led to it stay out. This repository
+is also the tree the grader reads, so unfinished work here would go public by
+accident. The `.gitignore` refuses it by name, from the curriculum's own
+list. What is built on top of the projects, like the C inference engine,
+lands here.
 
 **Other people's assignments.** The book, its corpus and CS336 stay in their
 own repositories. Only my answers to them are here, credited below.
