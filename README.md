@@ -22,8 +22,8 @@ first? What does a change actually buy? An inference server, a scheduler, a
 cache or a kernel decides whether a model is usable at all.
 
 This repository is the public trace of a roadmap toward that field. The roadmap
-runs alongside the common core of the 42 school. It has ten
-phases, numbered 0 to 9 like their folders, from the bases before the school
+runs alongside the common core of the 42 school. It has twelve
+phases, numbered 0 to 11 like their folders, from the bases before the school
 to inference across several GPUs. Each phase names a competence; an internship
 or a first job follows from them and is not a phase. It aims at three results a reader can
 check from outside:
@@ -151,9 +151,9 @@ L1 was published on 1 October 2026 and validated on 2 October 2026.
 | [`ms-11-scale`](ms-11-scale)<br>precision, several GPUs, evaluation | after the common core | numerical precision measured, several GPUs, data and evaluation, modern C++, and CS336's systems assignment | 5 |
 
 **No estimated dates.** Two dates on this page are facts: the prep closed on
-2 October 2026, and the school starts on 9 November 2026. The rest is paced,
+2 October 2026, and the school started on 9 November 2026. The rest is paced,
 not scheduled. The added layer moves at its own speed: the prep closed four
-weeks early, and the 40 measurement and inference exercises of phase 2 were
+weeks early, and the 40 measurement and inference exercises of phase 3 were
 done before the school opened. The imposed layer moves with the school's
 milestones. So a phase opens on its prerequisites rather than on a date: the
 order is fixed and the pace is not. The reasons are in
