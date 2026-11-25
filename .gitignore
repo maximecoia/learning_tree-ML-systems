@@ -152,3 +152,11 @@ ms-01-c-core/c-01-libft/.sauvegarde-*
 ms-01-c-core/c-02-printf/ex*/
 !c-03-gnl/
 ms-01-c-core/c-03-gnl/ex*/
+
+# Exception, 2026-11-25: push_swap goes out, its code only. The author
+# announced it validated that day and chose to publish it like the three
+# before it. The subject PDF stays out, and so does the step folder, ex00: it
+# is a working copy, not the code that was defended. What goes out is the
+# handed-in version at the root of the folder, byte for byte.
+!c-04-pushswap/
+ms-01-c-core/c-04-pushswap/ex*/
