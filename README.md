@@ -42,7 +42,7 @@ checks that can fail, and a write-up of what each decision cost.
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
-Phase 3, [`ms-03-inference-basics`](ms-03-inference-basics), is the one in progress: **40 of 40 graded exercises** pass. It is paced by Maxime, after the Python piscine; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) lists the work in order with the next step marked.
+Phase 3, [`ms-03-inference-basics`](ms-03-inference-basics), is the one in progress: **40 of 40 graded exercises** pass. It is paced by Maxime, L2 after the Python piscine; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) lists the work in order with the next step marked.
 
 | Track | State | |
 |---|---|---|
@@ -140,7 +140,7 @@ L1 was published on 1 October 2026 and validated on 2 October 2026.
 | [`ms-00-foundations`](ms-00-foundations)<br>the bases, Python and maths | before the school | enter the school with a GPT trained by hand | 8 |
 | [`ms-01-c-core`](ms-01-c-core)<br>the graded C of the common core | school milestones 1 to 3 | libft, ft_printf, get_next_line and push_swap, ticked here once the school's intra validates them | 4 |
 | [`ms-02-python-sysadmin`](ms-02-python-sysadmin)<br>Python, administration, network | school milestone 4 | the Python piscine, Born2beroot and NetPractice, ticked here once the school's intra validates them | 3 |
-| **[`ms-03-inference-basics`](ms-03-inference-basics)**<br>measured inference, the basics | Maxime, after the Python piscine | the saturation curve of an unknown inference server produced in half a day | 11 |
+| **[`ms-03-inference-basics`](ms-03-inference-basics)**<br>measured inference, the basics | Maxime, L2 after the Python piscine | the saturation curve of an unknown inference server produced in half a day | 11 |
 | [`ms-04-infrastructure`](ms-04-infrastructure)<br>school and the front door | school milestone 5 | milestone 5, then the Inception stack ported to Kubernetes, serving the L2 server with its metrics in Prometheus, Go, and the inference control layer on simulated servers | 6 |
 | [`ms-05-contribution`](ms-05-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane, and interview preparation | 13 |
 | [`ms-06-service`](ms-06-service)<br>agents, network, the service | school milestones 7 and 8 | milestones 7 and 8, with the cost per million tokens of every model in Agent Smith's report, a Kubernetes controller in Go, then the last imposed project, crossed fast, taking its serving and monitoring part | 5 |
