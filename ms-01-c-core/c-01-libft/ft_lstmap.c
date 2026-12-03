@@ -31,9 +31,10 @@ static void	free_links(t_list *lst)
 /*
  * Builds a new list whose contents are f(content) of each element of lst.
  * Returns: the new head, or NULL. lst is left untouched.
- * Edge:    ft_lstnew fails: del frees the content f just made, then the
- *          new list is freed and NULL returned. Without del, contents
- *          go back to the caller, elements are still freed.
+ * Edge:    f returns NULL or ft_lstnew fails: del frees the content f just
+ *          made, if any, then the new list is freed and NULL returned.
+ *          Without del, contents go back to the caller, elements are
+ *          still freed.
  */
 t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 {
@@ -48,9 +49,10 @@ t_list	*ft_lstmap(t_list *lst, void *(*f)(void *), void (*del)(void *))
 	{
 		new_content = f(lst->content);
 		node = ft_lstnew(new_content);
-		if (!node)
+		if (!node || !new_content)
 		{
-			if (del)
+			free(node);
+			if (del && new_content)
 				del(new_content);
 			ft_lstclear(&new_list, del);
 			free_links(new_list);
