@@ -65,6 +65,9 @@ typedef struct s_list
 - Every function that allocates checks `malloc`. On failure it frees what
   it already allocated and returns NULL. `ft_split` and `ft_lstmap` were
   tested by making each `malloc` call fail in turn: no leak.
+- `ft_lstmap` also treats a NULL returned by `f` as a failure: it clears
+  the new list and returns NULL. This changed after validation. The
+  handed-in version kept the NULL as a content.
 - `ft_calloc` refuses a `count * size` product that overflows `size_t`, and
   `ft_calloc(0, 0)` returns a unique pointer that can be freed.
 - Memory and comparison functions read bytes as `unsigned char`, so bytes
@@ -133,4 +136,6 @@ AI was used as a tutor only. It explained C concepts in French, such as
 pointers, `size_t`, `const`, function pointers and Makefile rules. It wrote
 practice tests that compare each function with the libc, and failure tests
 that make `malloc` return NULL. It reviewed my code and pointed out edge
-cases. The code of the library was written and typed by me.
+cases. The code of the library was written and typed by me, except the
+one change made after validation, the check on what `f` returns in
+`ft_lstmap`, which AI wrote.
