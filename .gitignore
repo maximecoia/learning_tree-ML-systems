@@ -160,3 +160,17 @@ ms-01-c-core/c-03-gnl/ex*/
 # handed-in version at the root of the folder, byte for byte.
 !c-04-pushswap/
 ms-01-c-core/c-04-pushswap/ex*/
+
+# Exception, 2026-12-11: Born2beroot and NetPractice were announced validated
+# that day, with module 00 of the Python piscine, Growing Code. Their subject
+# PDFs stay out. Born2beroot's evaluated disk lives in a campus workstation's
+# goinfre, so what goes out is the rebuild on the author's Mac, said so in its
+# README. NetPractice goes out as its README only: the ten exported levels
+# were handed in at school. The piscine goes out one validated module at a
+# time; its step folders, if `./exo` ever makes them, stay out.
+!sh-01-b2br/
+ms-02-python-sysadmin/sh-01-b2br/ex*/
+!sh-02-netpractice/
+ms-02-python-sysadmin/sh-02-netpractice/ex*/
+!t42-01-piscine-python/
+ms-02-python-sysadmin/t42-01-piscine-python/ex*/

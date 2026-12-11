@@ -1,0 +1,3 @@
+# root's lines, written with sudo crontab -u root -e
+@reboot /usr/local/bin/monitoring.sh
+*/10 * * * * /usr/local/bin/monitoring.sh

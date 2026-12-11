@@ -1,0 +1,1 @@
+uid=1000(mcoia) gid=1000(mcoia) groups=1000(mcoia),24(cdrom),25(floppy),27(sudo),29(audio),30(dip),44(video),46(plugdev),100(users),101(netdev),1001(user42)
