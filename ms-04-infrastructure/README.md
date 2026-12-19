@@ -4,7 +4,7 @@
 
 `ms-04-infrastructure` · school milestone 5 · 6 sub-modules, 3 written · 16 exercises
 
-The school's milestone 5, then the step from container to cluster. The L2 inference server leaves the local machine for Kubernetes, with its metrics and a load test. This is the entry door to infrastructure, where inference is deployed in production.
+The school's milestone 5, then the step from container to cluster. The inference server, llama-server, leaves the local machine for Kubernetes, with its metrics and a load test. This is the entry door to infrastructure, where inference is deployed in production.
 
 **Skills this phase builds**
 
@@ -12,7 +12,7 @@ The school's milestone 5, then the step from container to cluster. The L2 infere
 - Go read and written at the level of a Kubernetes project
 - Prometheus metrics that explain a performance gap
 
-**Done when.** The inference server runs on a local Kubernetes, its metrics land in Prometheus, and a load test replays L2's curve, explaining the gap with the native measurement.
+**Done when.** The inference server runs on a local Kubernetes, its metrics land in Prometheus, and a load test replays in the cluster the curve measured natively, explaining the gap.
 
 | Sub-module | Layer | What it covers | Where the work is |
 |---|---|---|---|
@@ -20,7 +20,7 @@ The school's milestone 5, then the step from container to cluster. The L2 infere
 | `t42-03-pacman` | imposed | Validate `pacman` at the perimeter of its subject, adding nothing | 42 subject, not published |
 | `t42-04-inception` | imposed | Validate `inception` at the perimeter of its subject, adding nothing | 42 subject, not published |
 | `go-01-basics` | added | Write tested Go the way Kubernetes projects do: table tests, interfaces and test doubles, cancellable concurrency without leaks, a line-based TCP server and an idempotent reconcile loop | not started · 5 exercises |
-| `ops-01-operations` | added | Port the Inception stack to a local Kubernetes, serve L2's inference server on it with its metrics in Prometheus, replay its curve under load, route inference through the Gateway API Inference Extension, and rebuild it all with Helm, Terraform and a CI | not started · 7 exercises |
+| `ops-01-operations` | added | Port the Inception stack to a local Kubernetes, serve llama-server on it with its metrics in Prometheus, replay its curve under load, route inference through the Gateway API Inference Extension, and rebuild it all with Helm, Terraform and a CI | not started · 7 exercises |
 | `ops-02-control` | added | Admit then shed by the priority of two clients when the pool saturates, bring the service back from zero on the picker's queue while costing the cold start, and treat the GPU as a cluster resource, allocated through DRA and pulled from a failing node, all on a local Kubernetes with simulated servers | planned, not written yet |
 
 Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.

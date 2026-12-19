@@ -131,6 +131,10 @@ ms-00-foundations/rte-route-l1/*
 !ms-00-foundations/rte-route-l1/test_ch04.py
 !ms-00-foundations/rte-route-l1/test_ch05.py
 
+# Exception, 2026-12-19: the route's step table lives here since the root
+# README was shortened. `carte_phases.py` reads it to write the phase page.
+!ms-00-foundations/rte-route-l1/README.md
+
 
 # Exception, 2026-11-15: libft goes out, its code only. The campus validated it
 # at defense that day, and the author chose to publish his own library. The
