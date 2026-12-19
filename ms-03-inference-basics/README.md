@@ -2,7 +2,7 @@
 
 # Phase 3: Measured inference, the basics
 
-`ms-03-inference-basics` · Maxime, L2 after the Python piscine · 11 sub-modules, 11 written · 40 exercises
+`ms-03-inference-basics` · Maxime, L2 after the first applications · 11 sub-modules, 11 written · 40 exercises
 
 Language-model inference seen as a system: a server, a load, numbers. The phase teaches measuring before optimizing, from the stopwatch to the load bench, through prefill, decode, the KV cache and quantization. It closes on L2, the published saturation curve of a server.
 
