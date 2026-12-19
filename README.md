@@ -123,9 +123,8 @@ given [below](#what-is-not-here). This is where each one sits.
 A badge turns to colour when the school validates the project, and stays grey
 until then. Work done ahead does not count: the school grades from 9 November
 2026. The Python piscine has eleven modules and its badge waits for all of
-them, but each module comes here as soon as it is validated, in
-[`t42-01-piscine-python`](ms-02-python-sysadmin/t42-01-piscine-python), with a
-README that explains its notions and its exercises. The badges come from
+them, but each module comes here as soon as it is validated, as
+[phase 2](#phase-2-python-administration-network) describes. The badges come from
 [ayogun/42-project-badges](https://github.com/ayogun/42-project-badges), drawn
 for 42 São Paulo, and are kept in [`assets/badges/42`](assets/badges/42) under
 their MIT licence. That collection predates the 2026 common core, so its nine
@@ -155,16 +154,34 @@ modules carry their school badge above instead.
 | [Phase&nbsp;11](ms-11-scale) | <img src="assets/badges/roadmap/num-precision-locked.svg" width="72" alt="PRECISION, not yet" title="PRECISION, not yet"> <img src="assets/badges/roadmap/dist-multigpu-locked.svg" width="72" alt="MULTI-GPU, not yet" title="MULTI-GPU, not yet"> <img src="assets/badges/roadmap/cpp-modern-locked.svg" width="72" alt="MODERN C++, not yet" title="MODERN C++, not yet"> <img src="assets/badges/roadmap/qua-evaluation-locked.svg" width="72" alt="EVALUATION, not yet" title="EVALUATION, not yet"> |
 <!-- /badges -->
 
-## Phase 0: a GPT trained by hand
+## Phase by phase
 
-Phase 0 closed on 2 October 2026. It was graded on one object: a causal GPT
-written from a blank file, in `torch`, with the attention written by hand
-rather than called. The route to
-it borrows each step from existing work.
+Each phase ends on a test named in advance. This is what each one holds so
+far and what still closes it. Every phase page lists its work in order, with
+the state of each step read from its grader.
+
+### Phase 0, the bases: a GPT trained by hand
+
+**Closed on 2 October 2026.** It laid the bases and ended on one object.
+
+- **[The Python foundation](PYTHON.md)**: 26 exercises in three modules, from
+  input you do not control to a command installed on the PATH.
+- **[The maths](MATHS.md)**: 20 exercises in three modules, in plain Python.
+  Linear algebra up to a 2D transformation engine, probability held against
+  closed forms, and statistics that count their own error rate.
+- **[L1, a GPT trained on Jules Verne](ms-00-foundations/l1-01-gpt-corpus)**:
+  164,065 parameters, attention written by hand, trained in 69 seconds on a
+  laptop CPU. Its dev loss is 1.7480, against 2.3928 for a counted bigram.
+  The write-up replays from its folder and the weights are in
+  [a release](https://github.com/maximecoia/learning_tree-ML-systems/releases/tag/l1-01-gpt-corpus-v1).
+
+The phase was graded on that GPT: a causal model written from a blank file,
+in `torch`, with the attention written by hand rather than called. The route
+to it borrows each step from existing work.
 
 | | Step | What grades it |
 |---|---|---|
-| 1 | Tensor Puzzles: 21 puzzles, one expression each, twenty of them inside eighty columns | the checker inside the notebook |
+| 1 | [Tensor Puzzles](ms-00-foundations/rte-01-puzzles): Sasha Rush's 21 puzzles, one expression each, twenty of them inside eighty columns | the checker inside the notebook |
 | 2 | Text data: tokenizer, sliding window, embeddings | `test_ch02.py`: upstream's test and four of mine |
 | 3 | Causal attention: scores, mask, multiple heads | `test_ch03.py` |
 | 4 | The GPT: blocks, normalisation, residuals, logits | `test_ch04.py` |
@@ -182,7 +199,7 @@ The first assignment of CS336 used to be step 6. It left the route on
 pieces that belong to Llama rather than to GPT-2, RMSNorm, SwiGLU and RoPE,
 moved to [`ms-03-inference-basics`](ms-03-inference-basics/README.md).
 
-### The acceptance test
+#### The acceptance test
 
 It is black-box, already written, and it states what breaking each check costs,
 measured against a reference implementation:
@@ -202,11 +219,11 @@ layers, heads or norms passes, as long as the model is a causal language model.
 
 The figures in the table are those of the reference implementation on the
 test's scaffolding corpus, 65 characters of vocabulary, not those of L1,
-whose numbers are [below](#what-is-already-here). Gates 1 to 6 grade the
-model, gate 7 its training. Without gate 7, a `gpt.py`
-that was never trained would pass the other six.
+whose numbers are given above. Gates 1 to 6 grade the model, gate 7 its
+training. Without gate 7, a `gpt.py` that was never trained would pass the
+other six.
 
-### What closes L1
+#### What closes L1
 
 L1 comes in two parts. The phase closes on the first, and L1 itself needs both.
 
@@ -231,6 +248,68 @@ L1 comes in two parts. The phase closes on the first, and L1 itself needs both.
      report that holds up without the code on screen.
 
 L1 was published on 1 October 2026 and validated on 2 October 2026.
+
+### Phase 1, the graded C of the common core
+
+**Done.** The school validated all four projects, the first three at defense:
+libft on 15 November 2026, ft_printf and get_next_line on 18 November, and
+push_swap on 25 November. They come in as handed in.
+
+- **[libft](ms-01-c-core/c-01-libft)**: a C library rewritten from scratch,
+  that later projects reuse instead of the standard library. Pointers,
+  strings, allocation and its failure paths, linked lists.
+- **[ft_printf](ms-01-c-core/c-02-printf)**: `printf` rebuilt on `write`
+  alone, with variadic arguments, matching the system's output byte for byte.
+- **[get_next_line](ms-01-c-core/c-03-gnl)**: one line of a file descriptor
+  per call, with a buffer kept between calls, on files, pipes and the
+  standard input.
+- **[push_swap](ms-01-c-core/c-04-pushswap)**: sorting with two stacks and
+  eleven operations, in as few moves as possible. Three algorithms of three
+  complexity classes, and an adaptive mode that measures the disorder first.
+
+### Phase 2, Python, administration, network
+
+**In progress.** Born2beroot and NetPractice were validated on 11 December
+2026. What is left is the Python piscine.
+
+- **[The Python piscine](ms-02-python-sysadmin/t42-01-piscine-python)**:
+  eleven modules, from functions to validated models. L2 is written in
+  Python, so this is the language of the next phase. Each module comes here
+  once validated, with a README that explains its notions and its exercises.
+- **[Born2beroot](ms-02-python-sysadmin/sh-01-b2br)**: a Debian server
+  installed by hand in a virtual machine, with encrypted partitions, a
+  firewall, a strict sudo and password policy, and a monitoring script.
+- **[NetPractice](ms-02-python-sysadmin/sh-02-netpractice)**: ten levels of
+  IP addressing and routing solved without tools.
+
+### Phase 3, measured inference, the basics
+
+**In progress.** Its forty exercises pass their graders, as the counters above
+show. What is left is L2.
+
+- **[Measurement](ms-03-inference-basics/README.md#what-to-do-in-order)**: a
+  stopwatch that ignores warm-up and noise, orders of magnitude estimated
+  before any code, and a profiler that finds the costly function and proves
+  the fix.
+- **[Measured inference](ms-03-inference-basics/README.md#what-to-do-in-order)**:
+  an inference server queried under a written protocol, prefill and decode
+  told apart, Llama's RMSNorm, SwiGLU and RoPE through CS336's public tests,
+  the KV cache and quantization put in numbers, then a load harness and the
+  point where a served model breaks.
+- **L2, the curve**, still to come: the throughput and latency of an unknown
+  inference server, published with its protocol, its breaking point and the
+  physical limit that sets it. A reader grades it, not a terminal. It waits
+  for the end of the Python piscine.
+
+### Phases 4 to 11
+
+**Not started**, except the first exercise of phase 7's
+[inference engine in C](ms-07-cpu/c-06-engine), its model loader, written
+ahead. Phases 4 to 6 follow the school's milestones 5 to 8, each with work
+grafted onto a project: Kubernetes, Go, a first pull request in the vLLM
+organisation. Phases 7 to 11 come after the common core: the CPU, profiling,
+the first kernels, CUDA down to the assembly, then several GPUs. The
+[roadmap table](#the-roadmap) says what each one buys.
 
 ## How it is built
 
@@ -257,38 +336,9 @@ L1 was published on 1 October 2026 and validated on 2 October 2026.
 The measurements behind these rules, and every decision that changed the
 roadmap, are in [`DECISIONS.md`](DECISIONS.md).
 
-## What is already here
+## Before the roadmap
 
-- **[The Python foundation](PYTHON.md)**: 26 exercises in three modules, from input
-  you do not control to a command installed on the PATH.
-- **[The maths](MATHS.md)**: 20 exercises in three modules, in plain Python.
-  Linear algebra up to a 2D transformation engine, probability held against
-  closed forms, and statistics that count their own error rate.
-- **[Tensor Puzzles](ms-00-foundations/rte-01-puzzles)**: Sasha Rush's twenty-one
-  puzzles, each solved in one expression.
-- **[Chapters 2 to 5 of the route](ms-00-foundations/rte-route-l1)**: answers to
-  Raschka's book, each with tests that assert what its chapter states.
-- **[L1, a GPT trained on Jules Verne](ms-00-foundations/l1-01-gpt-corpus)**: 164,065
-  parameters, attention written by hand, trained in 69 seconds on a laptop
-  CPU. Its dev loss is 1.7480, against 2.3928 for a counted bigram. The
-  write-up replays from its folder, the weights are in
-  [a release](https://github.com/maximecoia/learning_tree-ML-systems/releases/tag/l1-01-gpt-corpus-v1),
-  and its [acceptance test](ms-00-foundations/l1-01-gpt-corpus/verifier.py) was
-  written before the model.
-- **The validated 42 projects**: [libft](ms-01-c-core/c-01-libft),
-  [ft_printf](ms-01-c-core/c-02-printf), [get_next_line](ms-01-c-core/c-03-gnl)
-  and [push_swap](ms-01-c-core/c-04-pushswap) in C;
-  [Born2beroot](ms-02-python-sysadmin/sh-01-b2br) and
-  [NetPractice](ms-02-python-sysadmin/sh-02-netpractice); and the
-  [validated modules of the Python piscine](ms-02-python-sysadmin/t42-01-piscine-python).
-  Each project, and each piscine module, has a README written for a reader
-  who has not seen the subject.
-- **[Measurement and measured inference](ms-03-inference-basics/README.md#what-to-do-in-order)**:
-  40 exercises in ten sub-modules, from a stopwatch that ignores warm-up to the
-  point where a served model breaks under load.
-
-Before the roadmap, in its own repository:
-**[`unix-toolbox`](https://github.com/maximecoia/unix-toolbox)**. Four Unix
+In its own repository: **[`unix-toolbox`](https://github.com/maximecoia/unix-toolbox)**. Four Unix
 utilities rebuilt in C on the system calls: `mini_echo`, `mini_cat`, `mini_cp`
 and `mini_wc`. The rule that every check is seen to fail holds there too. The
 utilities were broken on purpose fourteen ways, and the tests catch thirteen.
