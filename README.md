@@ -39,6 +39,19 @@ is in reach.
 Only work that survives being read by someone else lands here: code that runs,
 checks that can fail, and a write-up of what each decision cost.
 
+A few words recur on this page:
+
+- **The imposed layer** is the 42 common core: the school's projects, graded by
+  peers and validated on the school's intranet, the *intra*. The school groups
+  them into numbered *milestones*.
+- **The added layer** is everything I add on top: measurement, inference,
+  infrastructure, kernels. It is what the school does not teach.
+- **L1 to L5** are the five public deliverables of the added layer, one object
+  each: L1 a GPT trained by hand, L2 the throughput and latency curve of an
+  inference server, L3 a pull request in the vLLM organisation, L4 a GPU
+  profile, L5 a CUDA kernel that beats a reference.
+- **The prep** is phase 0, the work done before the school started.
+
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
@@ -55,8 +68,9 @@ The denominator leaves out `l2-01-curve` (a public write-up, graded by a reader,
 
 ## Phase 0: a GPT trained by hand
 
-The prep is graded on one object: a causal GPT written from a blank file, in
-`torch`, with the attention written by hand rather than called. The route to
+Phase 0 closed on 2 October 2026. It was graded on one object: a causal GPT
+written from a blank file, in `torch`, with the attention written by hand
+rather than called. The route to
 it borrows each step from existing work.
 
 | | Step | What grades it |
@@ -97,7 +111,10 @@ layers, heads or norms passes, as long as the model is a causal language model.
 | 6 | `generate` survives a context longer than the block size |
 | 7 | the trained weights, measured on dev, land 0.10 below a counted bigram on the same split: 2.0856 against a bar of 2.3743, and weights never trained sit at 4.3370 |
 
-Gates 1 to 6 grade the model, gate 7 its training. Without gate 7, a `gpt.py`
+The figures in the table are those of the reference implementation on the
+test's scaffolding corpus, 65 characters of vocabulary, not those of L1,
+whose numbers are [below](#what-is-already-here). Gates 1 to 6 grade the
+model, gate 7 its training. Without gate 7, a `gpt.py`
 that was never trained would pass the other six.
 
 ### What closes L1
@@ -182,8 +199,10 @@ given [below](#what-is-not-here). This is where each one sits.
 
 A badge turns to colour when the school validates the project, and stays grey
 until then. Work done ahead does not count: the school grades from 9 November
-2026, and [the counters above](#where-the-work-stands) say where each project
-stands. The badges come from
+2026. The Python piscine has eleven modules and its badge waits for all of
+them, but each module comes here as soon as it is validated, in
+[`t42-01-piscine-python`](ms-02-python-sysadmin/t42-01-piscine-python), with a
+README that explains its notions and its exercises. The badges come from
 [ayogun/42-project-badges](https://github.com/ayogun/42-project-badges), drawn
 for 42 São Paulo, and are kept in [`assets/badges/42`](assets/badges/42) under
 their MIT licence. That collection predates the 2026 common core, so its nine
@@ -256,6 +275,14 @@ roadmap, are in [`DECISIONS.md`](DECISIONS.md).
   [a release](https://github.com/maximecoia/learning_tree-ML-systems/releases/tag/l1-01-gpt-corpus-v1),
   and its [acceptance test](ms-00-foundations/l1-01-gpt-corpus/verifier.py) was
   written before the model.
+- **The validated 42 projects**: [libft](ms-01-c-core/c-01-libft),
+  [ft_printf](ms-01-c-core/c-02-printf), [get_next_line](ms-01-c-core/c-03-gnl)
+  and [push_swap](ms-01-c-core/c-04-pushswap) in C;
+  [Born2beroot](ms-02-python-sysadmin/sh-01-b2br) and
+  [NetPractice](ms-02-python-sysadmin/sh-02-netpractice); and the
+  [validated modules of the Python piscine](ms-02-python-sysadmin/t42-01-piscine-python).
+  Each project, and each piscine module, has a README written for a reader
+  who has not seen the subject.
 - **[Measurement and measured inference](ms-03-inference-basics/README.md#what-to-do-in-order)**:
   40 exercises in ten sub-modules, from a stopwatch that ignores warm-up to the
   point where a served model breaks under load.
@@ -272,8 +299,12 @@ compile time.
 ## What is not here
 
 **The 42 work in progress.** The subject PDFs are the school's and stay out.
-A project's code comes in only after the school validates it, byte for byte
-as handed in, and the step folders that led to it stay out. This repository
+A project's code comes in only after the school validates it, as handed in,
+and the step folders that led to it stay out. Two projects are shown another
+way: Born2beroot's disk stays on the campus machine, so its folder holds the
+same server rebuilt on my Mac, and NetPractice's answers are generated from my
+login and mean nothing without the levels they answer, so its folder explains
+the project instead. This repository
 is also the tree the grader reads, so unfinished work here would go public by
 accident. The `.gitignore` refuses it by name, from the curriculum's own
 list. What is built on top of the projects, like the C inference engine,
