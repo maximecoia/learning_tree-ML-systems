@@ -39,6 +39,19 @@ is in reach.
 Only work that survives being read by someone else lands here: code that runs,
 checks that can fail, and a write-up of what each decision cost.
 
+A few words recur on this page:
+
+- **The imposed layer** is the 42 common core: the school's projects, graded by
+  peers and validated on the school's intranet, the *intra*. The school groups
+  them into numbered *milestones*.
+- **The added layer** is everything I add on top: measurement, inference,
+  infrastructure, kernels. It is what the school does not teach.
+- **L1 to L5** are the five public deliverables of the added layer, one object
+  each: L1 a GPT trained by hand, L2 the throughput and latency curve of an
+  inference server, L3 a pull request in the vLLM organisation, L4 a GPU
+  profile, L5 a CUDA kernel that beats a reference.
+- **The prep** is phase 0, the work done before the school started.
+
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
@@ -52,79 +65,6 @@ Phase 3, [`ms-03-inference-basics`](ms-03-inference-basics), is the one in progr
 
 The denominator leaves out `l2-01-curve` (a public write-up, graded by a reader, not by a terminal).
 <!-- /compteurs -->
-
-## Phase 0: a GPT trained by hand
-
-The prep is graded on one object: a causal GPT written from a blank file, in
-`torch`, with the attention written by hand rather than called. The route to
-it borrows each step from existing work.
-
-| | Step | What grades it |
-|---|---|---|
-| 1 | Tensor Puzzles: 21 puzzles, one expression each, twenty of them inside eighty columns | the checker inside the notebook |
-| 2 | Text data: tokenizer, sliding window, embeddings | `test_ch02.py`: upstream's test and four of mine |
-| 3 | Causal attention: scores, mask, multiple heads | `test_ch03.py` |
-| 4 | The GPT: blocks, normalisation, residuals, logits | `test_ch04.py` |
-| 5 | Pretraining: the loop, train and validation loss, sampling | `test_ch05.py` |
-
-Raschka's book ships almost no assertions. So the tests of steps 2 to 5 are
-written here, against what each chapter states, and each suite was broken on
-purpose to prove it can fail ([why](DECISIONS.md#borrowed-graders-not-written-lessons)).
-They sit beside each answer, in [`ms-00-foundations/rte-route-l1`](ms-00-foundations/rte-route-l1),
-and run once that directory is copied into a clone of the book.
-
-The first assignment of CS336 used to be step 6. It left the route on
-30 September 2026: its fifteen architecture-agnostic adapters graded steps 2 to
-5 a second time ([why](DECISIONS.md#cs336-and-why-it-left-the-prep)). Its three
-pieces that belong to Llama rather than to GPT-2, RMSNorm, SwiGLU and RoPE,
-moved to [`ms-03-inference-basics`](ms-03-inference-basics/README.md).
-
-### The acceptance test
-
-It is black-box, already written, and it states what breaking each check costs,
-measured against a reference implementation:
-[`ms-00-foundations/l1-01-gpt-corpus/verifier.py`](ms-00-foundations/l1-01-gpt-corpus/verifier.py).
-It reads tensors in and tensors out, never the architecture. Any number of
-layers, heads or norms passes, as long as the model is a causal language model.
-
-| Gate | What has to land |
-|---|---|
-| 1 | `(B,T) → (B,T,V)`, and no loss when no target is given |
-| 2 | loss at initialisation inside `[4.12, 4.92]`, where `ln(65) = 4.1744` |
-| 3 | drift **exactly 0.0** when tokens after position `t` change; dropping the mask gives 1.42e-01 |
-| 4 | 0.0010 on a task only position can solve; without position embeddings it sits at 3.4658 |
-| 5 | 0.0108 after 400 steps overfitting 32 fixed sequences |
-| 6 | `generate` survives a context longer than the block size |
-| 7 | the trained weights, measured on dev, land 0.10 below a counted bigram on the same split: 2.0856 against a bar of 2.3743, and weights never trained sit at 4.3370 |
-
-Gates 1 to 6 grade the model, gate 7 its training. Without gate 7, a `gpt.py`
-that was never trained would pass the other six.
-
-### What closes L1
-
-L1 comes in two parts. The phase closes on the first, and L1 itself needs both.
-
-1. **The model.** `gpt.py`, written from a blank file, passes the seven gates
-   above. A terminal grades it, through `./exo` or `python3 verifier.py`.
-2. **The public write-up**, the curriculum's `l1-01-gpt-corpus`. A person
-   grades it. Its one criterion is that someone else replays it without asking
-   a question. It holds:
-   - the chosen corpus, with its source, its licence, and a preparation script
-     that rebuilds the same split;
-   - the training run on that corpus, with the seed, the hyperparameters and
-     the dependency versions committed, and the weights attached to a release
-     rather than kept in the git history;
-   - train and validation loss on one graph, the whole curve, with the step
-     kept and why;
-   - several unsorted samples, with their seed;
-   - every number beside a baseline: validation loss against `ln(V)` and the
-     bigram, the parameter count and how it was counted, the training time and
-     the machine;
-   - what was not tried, the bugs found afterwards, and what they change;
-   - a token's path to the logits drawn from memory with its shapes, in a
-     report that holds up without the code on screen.
-
-L1 was published on 1 October 2026 and validated on 2 October 2026.
 
 ## The roadmap
 
@@ -182,8 +122,9 @@ given [below](#what-is-not-here). This is where each one sits.
 
 A badge turns to colour when the school validates the project, and stays grey
 until then. Work done ahead does not count: the school grades from 9 November
-2026, and [the counters above](#where-the-work-stands) say where each project
-stands. The badges come from
+2026. The Python piscine has eleven modules and its badge waits for all of
+them, but each module comes here as soon as it is validated, as
+[phase 2](#phase-2-python-administration-network) describes. The badges come from
 [ayogun/42-project-badges](https://github.com/ayogun/42-project-badges), drawn
 for 42 São Paulo, and are kept in [`assets/badges/42`](assets/badges/42) under
 their MIT licence. That collection predates the 2026 common core, so its nine
@@ -213,6 +154,123 @@ modules carry their school badge above instead.
 | [Phase&nbsp;11](ms-11-scale) | <img src="assets/badges/roadmap/num-precision-locked.svg" width="72" alt="PRECISION, not yet" title="PRECISION, not yet"> <img src="assets/badges/roadmap/dist-multigpu-locked.svg" width="72" alt="MULTI-GPU, not yet" title="MULTI-GPU, not yet"> <img src="assets/badges/roadmap/cpp-modern-locked.svg" width="72" alt="MODERN C++, not yet" title="MODERN C++, not yet"> <img src="assets/badges/roadmap/qua-evaluation-locked.svg" width="72" alt="EVALUATION, not yet" title="EVALUATION, not yet"> |
 <!-- /badges -->
 
+## Phase by phase
+
+Each phase ends on a test named in advance. This is what each one holds so
+far and what still closes it. Every phase page lists its work in order, with
+the state of each step read from its grader.
+
+### Phase 0, the bases: a GPT trained by hand
+
+**Closed on 2 October 2026.**
+
+- **[The Python foundation](PYTHON.md)**: 26 exercises in three modules, from
+  input you do not control to a command installed on the PATH.
+- **[The maths](MATHS.md)**: 20 exercises in plain Python, from linear algebra
+  to statistics that count their own error rate.
+- **[L1, a GPT trained on Jules Verne](ms-00-foundations/l1-01-gpt-corpus)**:
+  written from a blank file in `torch`, attention by hand, 164,065 parameters
+  trained in 69 seconds on a laptop CPU. Dev loss 1.7480, against 2.3928 for
+  a counted bigram. Weights in
+  [a release](https://github.com/maximecoia/learning_tree-ML-systems/releases/tag/l1-01-gpt-corpus-v1).
+
+The route to L1 borrows every step:
+[Sasha Rush's Tensor Puzzles](ms-00-foundations/rte-01-puzzles), graded by
+their own checker, then chapters 2 to 5 of Raschka's book in
+[`rte-route-l1`](ms-00-foundations/rte-route-l1), graded by tests written
+against what each chapter states and broken on purpose first
+([why](DECISIONS.md#borrowed-graders-not-written-lessons)).
+
+#### The acceptance test
+
+[`verifier.py`](ms-00-foundations/l1-01-gpt-corpus/verifier.py) was written
+before the model. It reads tensors, never the architecture, and publishes
+what breaking each check costs on a reference implementation.
+
+| Gate | What has to land |
+|---|---|
+| 1 | logits of shape `(B,T,V)`, and no loss without a target |
+| 2 | a loss at initialisation close to `ln(V)` |
+| 3 | drift **exactly 0.0** when future tokens change |
+| 4 | a task that only position can solve |
+| 5 | 32 fixed sequences overfitted in 400 steps |
+| 6 | `generate` past the block size |
+| 7 | trained weights 0.10 below a counted bigram on dev |
+
+Gate 7 grades the training: without it, a model never trained passes the
+other six.
+
+#### What closes L1
+
+Two parts. `gpt.py` passing the seven gates, graded by a terminal, closed the
+phase. The public write-up, graded by a person, completes L1: someone else
+must replay it without asking a question, from the corpus and its
+preparation script, the seeded run, the loss curves, unsorted samples, and
+every number beside a baseline. L1 was published on 1 October 2026 and
+validated the next day.
+
+### Phase 1, the graded C of the common core
+
+**Done.** The school validated all four projects, the first three at defense:
+libft on 15 November 2026, ft_printf and get_next_line on 18 November, and
+push_swap on 25 November. They come in as handed in.
+
+- **[libft](ms-01-c-core/c-01-libft)**: a C library rewritten from scratch,
+  that later projects reuse instead of the standard library. Pointers,
+  strings, allocation and its failure paths, linked lists.
+- **[ft_printf](ms-01-c-core/c-02-printf)**: `printf` rebuilt on `write`
+  alone, with variadic arguments, matching the system's output byte for byte.
+- **[get_next_line](ms-01-c-core/c-03-gnl)**: one line of a file descriptor
+  per call, with a buffer kept between calls, on files, pipes and the
+  standard input.
+- **[push_swap](ms-01-c-core/c-04-pushswap)**: sorting with two stacks and
+  eleven operations, in as few moves as possible. Three algorithms of three
+  complexity classes, and an adaptive mode that measures the disorder first.
+
+### Phase 2, Python, administration, network
+
+**In progress.** Born2beroot and NetPractice were validated on 11 December
+2026. What is left is the Python piscine.
+
+- **[The Python piscine](ms-02-python-sysadmin/t42-01-piscine-python)**:
+  eleven modules, from functions to validated models. L2 is written in
+  Python, so this is the language of the next phase. Each module comes here
+  once validated, with a README that explains its notions and its exercises.
+- **[Born2beroot](ms-02-python-sysadmin/sh-01-b2br)**: a Debian server
+  installed by hand in a virtual machine, with encrypted partitions, a
+  firewall, a strict sudo and password policy, and a monitoring script.
+- **[NetPractice](ms-02-python-sysadmin/sh-02-netpractice)**: ten levels of
+  IP addressing and routing solved without tools.
+
+### Phase 3, measured inference, the basics
+
+**In progress.** Its forty exercises pass their graders, as the counters above
+show. What is left is L2.
+
+- **[Measurement](ms-03-inference-basics/README.md#what-to-do-in-order)**: a
+  stopwatch that ignores warm-up and noise, orders of magnitude estimated
+  before any code, and a profiler that finds the costly function and proves
+  the fix.
+- **[Measured inference](ms-03-inference-basics/README.md#what-to-do-in-order)**:
+  an inference server queried under a written protocol, prefill and decode
+  told apart, Llama's RMSNorm, SwiGLU and RoPE through CS336's public tests,
+  the KV cache and quantization put in numbers, then a load harness and the
+  point where a served model breaks.
+- **L2, the curve**, still to come: the throughput and latency of an unknown
+  inference server, published with its protocol, its breaking point and the
+  physical limit that sets it. A reader grades it, not a terminal. It waits
+  for the end of the Python piscine.
+
+### Phases 4 to 11
+
+**Not started**, except the first exercise of phase 7's
+[inference engine in C](ms-07-cpu/c-06-engine), its model loader, written
+ahead. Phases 4 to 6 follow the school's milestones 5 to 8, each with work
+grafted onto a project: Kubernetes, Go, a first pull request in the vLLM
+organisation. Phases 7 to 11 come after the common core: the CPU, profiling,
+the first kernels, CUDA down to the assembly, then several GPUs. The
+[roadmap table](#the-roadmap) says what each one buys.
+
 ## How it is built
 
 - **The school comes first, and the rest is grafted onto it.** The 42 common
@@ -238,30 +296,9 @@ modules carry their school badge above instead.
 The measurements behind these rules, and every decision that changed the
 roadmap, are in [`DECISIONS.md`](DECISIONS.md).
 
-## What is already here
+## Before the roadmap
 
-- **[The Python foundation](PYTHON.md)**: 26 exercises in three modules, from input
-  you do not control to a command installed on the PATH.
-- **[The maths](MATHS.md)**: 20 exercises in three modules, in plain Python.
-  Linear algebra up to a 2D transformation engine, probability held against
-  closed forms, and statistics that count their own error rate.
-- **[Tensor Puzzles](ms-00-foundations/rte-01-puzzles)**: Sasha Rush's twenty-one
-  puzzles, each solved in one expression.
-- **[Chapters 2 to 5 of the route](ms-00-foundations/rte-route-l1)**: answers to
-  Raschka's book, each with tests that assert what its chapter states.
-- **[L1, a GPT trained on Jules Verne](ms-00-foundations/l1-01-gpt-corpus)**: 164,065
-  parameters, attention written by hand, trained in 69 seconds on a laptop
-  CPU. Its dev loss is 1.7480, against 2.3928 for a counted bigram. The
-  write-up replays from its folder, the weights are in
-  [a release](https://github.com/maximecoia/learning_tree-ML-systems/releases/tag/l1-01-gpt-corpus-v1),
-  and its [acceptance test](ms-00-foundations/l1-01-gpt-corpus/verifier.py) was
-  written before the model.
-- **[Measurement and measured inference](ms-03-inference-basics/README.md#what-to-do-in-order)**:
-  40 exercises in ten sub-modules, from a stopwatch that ignores warm-up to the
-  point where a served model breaks under load.
-
-Before the roadmap, in its own repository:
-**[`unix-toolbox`](https://github.com/maximecoia/unix-toolbox)**. Four Unix
+In its own repository: **[`unix-toolbox`](https://github.com/maximecoia/unix-toolbox)**. Four Unix
 utilities rebuilt in C on the system calls: `mini_echo`, `mini_cat`, `mini_cp`
 and `mini_wc`. The rule that every check is seen to fail holds there too. The
 utilities were broken on purpose fourteen ways, and the tests catch thirteen.
@@ -272,8 +309,12 @@ compile time.
 ## What is not here
 
 **The 42 work in progress.** The subject PDFs are the school's and stay out.
-A project's code comes in only after the school validates it, byte for byte
-as handed in, and the step folders that led to it stay out. This repository
+A project's code comes in only after the school validates it, as handed in,
+and the step folders that led to it stay out. Two projects are shown another
+way: Born2beroot's disk stays on the campus machine, so its folder holds the
+same server rebuilt on my Mac, and NetPractice's answers are generated from my
+login and mean nothing without the levels they answer, so its folder explains
+the project instead. This repository
 is also the tree the grader reads, so unfinished work here would go public by
 accident. The `.gitignore` refuses it by name, from the curriculum's own
 list. What is built on top of the projects, like the C inference engine,
