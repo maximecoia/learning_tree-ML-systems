@@ -162,92 +162,52 @@ the state of each step read from its grader.
 
 ### Phase 0, the bases: a GPT trained by hand
 
-**Closed on 2 October 2026.** It laid the bases and ended on one object.
+**Closed on 2 October 2026.**
 
 - **[The Python foundation](PYTHON.md)**: 26 exercises in three modules, from
   input you do not control to a command installed on the PATH.
-- **[The maths](MATHS.md)**: 20 exercises in three modules, in plain Python.
-  Linear algebra up to a 2D transformation engine, probability held against
-  closed forms, and statistics that count their own error rate.
+- **[The maths](MATHS.md)**: 20 exercises in plain Python, from linear algebra
+  to statistics that count their own error rate.
 - **[L1, a GPT trained on Jules Verne](ms-00-foundations/l1-01-gpt-corpus)**:
-  164,065 parameters, attention written by hand, trained in 69 seconds on a
-  laptop CPU. Its dev loss is 1.7480, against 2.3928 for a counted bigram.
-  The write-up replays from its folder and the weights are in
+  written from a blank file in `torch`, attention by hand, 164,065 parameters
+  trained in 69 seconds on a laptop CPU. Dev loss 1.7480, against 2.3928 for
+  a counted bigram. Weights in
   [a release](https://github.com/maximecoia/learning_tree-ML-systems/releases/tag/l1-01-gpt-corpus-v1).
 
-The phase was graded on that GPT: a causal model written from a blank file,
-in `torch`, with the attention written by hand rather than called. The route
-to it borrows each step from existing work.
-
-| | Step | What grades it |
-|---|---|---|
-| 1 | [Tensor Puzzles](ms-00-foundations/rte-01-puzzles): Sasha Rush's 21 puzzles, one expression each, twenty of them inside eighty columns | the checker inside the notebook |
-| 2 | Text data: tokenizer, sliding window, embeddings | `test_ch02.py`: upstream's test and four of mine |
-| 3 | Causal attention: scores, mask, multiple heads | `test_ch03.py` |
-| 4 | The GPT: blocks, normalisation, residuals, logits | `test_ch04.py` |
-| 5 | Pretraining: the loop, train and validation loss, sampling | `test_ch05.py` |
-
-Raschka's book ships almost no assertions. So the tests of steps 2 to 5 are
-written here, against what each chapter states, and each suite was broken on
-purpose to prove it can fail ([why](DECISIONS.md#borrowed-graders-not-written-lessons)).
-They sit beside each answer, in [`ms-00-foundations/rte-route-l1`](ms-00-foundations/rte-route-l1),
-and run once that directory is copied into a clone of the book.
-
-The first assignment of CS336 used to be step 6. It left the route on
-30 September 2026: its fifteen architecture-agnostic adapters graded steps 2 to
-5 a second time ([why](DECISIONS.md#cs336-and-why-it-left-the-prep)). Its three
-pieces that belong to Llama rather than to GPT-2, RMSNorm, SwiGLU and RoPE,
-moved to [`ms-03-inference-basics`](ms-03-inference-basics/README.md).
+The route to L1 borrows every step:
+[Sasha Rush's Tensor Puzzles](ms-00-foundations/rte-01-puzzles), graded by
+their own checker, then chapters 2 to 5 of Raschka's book in
+[`rte-route-l1`](ms-00-foundations/rte-route-l1), graded by tests written
+against what each chapter states and broken on purpose first
+([why](DECISIONS.md#borrowed-graders-not-written-lessons)).
 
 #### The acceptance test
 
-It is black-box, already written, and it states what breaking each check costs,
-measured against a reference implementation:
-[`ms-00-foundations/l1-01-gpt-corpus/verifier.py`](ms-00-foundations/l1-01-gpt-corpus/verifier.py).
-It reads tensors in and tensors out, never the architecture. Any number of
-layers, heads or norms passes, as long as the model is a causal language model.
+[`verifier.py`](ms-00-foundations/l1-01-gpt-corpus/verifier.py) was written
+before the model. It reads tensors, never the architecture, and publishes
+what breaking each check costs on a reference implementation.
 
 | Gate | What has to land |
 |---|---|
-| 1 | `(B,T) → (B,T,V)`, and no loss when no target is given |
-| 2 | loss at initialisation inside `[4.12, 4.92]`, where `ln(65) = 4.1744` |
-| 3 | drift **exactly 0.0** when tokens after position `t` change; dropping the mask gives 1.42e-01 |
-| 4 | 0.0010 on a task only position can solve; without position embeddings it sits at 3.4658 |
-| 5 | 0.0108 after 400 steps overfitting 32 fixed sequences |
-| 6 | `generate` survives a context longer than the block size |
-| 7 | the trained weights, measured on dev, land 0.10 below a counted bigram on the same split: 2.0856 against a bar of 2.3743, and weights never trained sit at 4.3370 |
+| 1 | logits of shape `(B,T,V)`, and no loss without a target |
+| 2 | a loss at initialisation close to `ln(V)` |
+| 3 | drift **exactly 0.0** when future tokens change |
+| 4 | a task that only position can solve |
+| 5 | 32 fixed sequences overfitted in 400 steps |
+| 6 | `generate` past the block size |
+| 7 | trained weights 0.10 below a counted bigram on dev |
 
-The figures in the table are those of the reference implementation on the
-test's scaffolding corpus, 65 characters of vocabulary, not those of L1,
-whose numbers are given above. Gates 1 to 6 grade the model, gate 7 its
-training. Without gate 7, a `gpt.py` that was never trained would pass the
+Gate 7 grades the training: without it, a model never trained passes the
 other six.
 
 #### What closes L1
 
-L1 comes in two parts. The phase closes on the first, and L1 itself needs both.
-
-1. **The model.** `gpt.py`, written from a blank file, passes the seven gates
-   above. A terminal grades it, through `./exo` or `python3 verifier.py`.
-2. **The public write-up**, the curriculum's `l1-01-gpt-corpus`. A person
-   grades it. Its one criterion is that someone else replays it without asking
-   a question. It holds:
-   - the chosen corpus, with its source, its licence, and a preparation script
-     that rebuilds the same split;
-   - the training run on that corpus, with the seed, the hyperparameters and
-     the dependency versions committed, and the weights attached to a release
-     rather than kept in the git history;
-   - train and validation loss on one graph, the whole curve, with the step
-     kept and why;
-   - several unsorted samples, with their seed;
-   - every number beside a baseline: validation loss against `ln(V)` and the
-     bigram, the parameter count and how it was counted, the training time and
-     the machine;
-   - what was not tried, the bugs found afterwards, and what they change;
-   - a token's path to the logits drawn from memory with its shapes, in a
-     report that holds up without the code on screen.
-
-L1 was published on 1 October 2026 and validated on 2 October 2026.
+Two parts. `gpt.py` passing the seven gates, graded by a terminal, closed the
+phase. The public write-up, graded by a person, completes L1: someone else
+must replay it without asking a question, from the corpus and its
+preparation script, the seeded run, the loss curves, unsorted samples, and
+every number beside a baseline. L1 was published on 1 October 2026 and
+validated the next day.
 
 ### Phase 1, the graded C of the common core
 
