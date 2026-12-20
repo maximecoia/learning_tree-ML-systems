@@ -29,8 +29,8 @@ or a first job follows from them and is not a phase. It aims at three results a 
 check from outside:
 
 1. the saturation curve of an unknown inference server, produced in half a day;
-2. that server deployed on Kubernetes, its metrics in Prometheus, and its curve
-   replayed under load;
+2. an inference server, llama-server, deployed on Kubernetes, its metrics in
+   Prometheus, an outage written up, and its curve replayed under load;
 3. a pull request in the vLLM organisation, whose review a maintainer takes up.
 
 The CUDA kernel that beats a reference comes after the common core, once a GPU
@@ -83,8 +83,8 @@ Phase 4, [`ms-04-infrastructure`](ms-04-infrastructure), is the one in progress:
 | [`ms-00-foundations`](ms-00-foundations)<br>the bases, Python and maths | before the school | enter the school with a GPT trained by hand | 8 |
 | [`ms-01-c-core`](ms-01-c-core)<br>the graded C of the common core | school milestones 1 to 3 | libft, ft_printf, get_next_line and push_swap, ticked here once the school's intra validates them | 4 |
 | [`ms-02-python-sysadmin`](ms-02-python-sysadmin)<br>Python, administration, network | school milestone 4 | the Python piscine, Born2beroot and NetPractice, ticked here once the school's intra validates them | 3 |
-| **[`ms-03-inference-basics`](ms-03-inference-basics)**<br>measured inference, the basics | Maxime, L2 after the first applications | the saturation curve of an unknown inference server produced in half a day | 11 |
-| [`ms-04-infrastructure`](ms-04-infrastructure)<br>school and the front door | school milestone 5 | llama-server on Kubernetes with its metrics in Prometheus and an outage written up, before milestone 5 opens; then tests and CI, Linux systems, milestone 5, the Inception stack ported to Kubernetes, Go, then MapReduce and a key/value server from MIT 6.5840, with interview practice alongside; the inference control layer paused until the common core ends | 10 |
+| [`ms-03-inference-basics`](ms-03-inference-basics)<br>measured inference, the basics | Maxime, L2 after the first applications | the saturation curve of an unknown inference server produced in half a day | 11 |
+| **[`ms-04-infrastructure`](ms-04-infrastructure)**<br>school and the front door | school milestone 5 | llama-server on Kubernetes with its metrics in Prometheus and an outage written up, before milestone 5 opens; then tests and CI, Linux systems, milestone 5, the Inception stack ported to Kubernetes, Go, then MapReduce and a key/value server from MIT 6.5840, with interview practice alongside; the inference control layer paused until the common core ends | 10 |
 | [`ms-05-contribution`](ms-05-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane | 12 |
 | [`ms-06-service`](ms-06-service)<br>agents, network, the service | school milestones 7 and 8 | milestones 7 and 8, with the cost per million tokens of every model in Agent Smith's report, a Kubernetes controller in Go paused until the common core ends, then the last imposed project, crossed fast, taking its serving and monitoring part | 5 |
 | [`ms-07-cpu`](ms-07-cpu)<br>the C engine, parallelism on CPU | after the common core | the school's specialisation, the inference engine in C, the C++ modules up to vectors, then a thread pool, the cost of a lock, SIMD lanes and a task scheduler, measured | 11 |
@@ -236,8 +236,8 @@ push_swap on 25 November. They come in as handed in.
 2026. What is left is the Python piscine.
 
 - **[The Python piscine](ms-02-python-sysadmin/t42-01-piscine-python)**:
-  eleven modules, from functions to validated models. L2 is written in
-  Python, so this is the language of the next phase. Each module comes here
+  eleven modules, from functions to validated models. L2 and the tests of
+  phase 4 are written in Python. Each module comes here
   once validated, with a README that explains its notions and its exercises.
 - **[Born2beroot](ms-02-python-sysadmin/sh-01-b2br)**: a Debian server
   installed by hand in a virtual machine, with encrypted partitions, a
@@ -304,7 +304,9 @@ GPUs. The [roadmap table](#the-roadmap) says what each one buys.
   core is the imposed layer. It buys the title and the time. The added layer
   is what produces anything rare, and it is what this repository holds. During
   the common core, an added module enters only when it is cheaper done together
-  with a school project, or when its delay could not be caught up later.
+  with a school project, when its delay could not be caught up later, or when
+  a job posting I aim at names it in writing
+  ([why](DECISIONS.md#applying-during-the-core-and-what-moved-ahead)).
   Everything else waits for the end of the core. A phase counts as done on its
   school milestones and their grafts.
 - **A phase ends on a binary test, named in advance.** Not on a feeling, and
@@ -348,7 +350,9 @@ list. What is built on top of the projects, like the C inference engine,
 lands here.
 
 **Other people's assignments.** The book, its corpus and CS336 stay in their
-own repositories. Only my answers to them are here, credited below.
+own repositories. Only my answers to them are here, credited below. MIT
+6.5840's labs are the exception: the course asks that solutions not be
+published, so my answers stay private and only their state shows here.
 
 **The private corpus.** The notes, lessons and study sheets that produce this
 work stay private. What is published is the code typed by hand and the checks
@@ -439,7 +443,9 @@ Sasha Rush, [Tensor Puzzles](https://github.com/srush/Tensor-Puzzles).
 Further on: Stanford CS336, *Language Modeling from Scratch*
 ([`stanford-cs336`](https://github.com/stanford-cs336)). Its first assignment
 grades three pieces of `ms-03-inference-basics`, and its second is planned in
-`ms-11-scale`.
+`ms-11-scale`. MIT 6.5840, *Distributed Systems*
+([pdos.csail.mit.edu/6.824](https://pdos.csail.mit.edu/6.824/)): its labs 1
+and 2 and their tests grade `ds-01-mapreduce-kv` in `ms-04-infrastructure`.
 
 The road that was taken off, [described here](DECISIONS.md#zero-to-hero-and-why-it-left):
 the Zero to Hero lectures, notebooks and datasets are Andrej Karpathy's, under

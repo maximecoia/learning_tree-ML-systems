@@ -9,7 +9,7 @@ The school's milestones 7 and 8, which close the common core. The agents and tra
 **Skills this phase builds**
 
 - Cost per million tokens compared across models and providers
-- A Kubernetes controller written in Go
+- A TCP server faithful to a protocol, written as a group
 - A model served and monitored, metrics in Prometheus
 
 **Done when.** Agent Smith's report gives, per model and per provider, the cost per million tokens and the latency per request, with the source and date of each price. `transcendance` is validated, its part serves a model whose metrics land in Prometheus, and its real hours stayed under one hundred and twenty.

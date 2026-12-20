@@ -4,7 +4,7 @@
 
 `ms-04-infrastructure` · school milestone 5 · 10 sub-modules, 3 written · 16 exercises
 
-The school's milestone 5, then the step from container to cluster. The inference server, llama-server, leaves the local machine for Kubernetes, with its metrics and a load test. This is the entry door to infrastructure, where inference is deployed in production.
+The front door first, then the school's milestone 5. The inference server, llama-server, leaves the local machine for Kubernetes, with its metrics, an outage written up and a load test. Tests, Linux systems, Go and an introduction to distributed systems follow. This is the entry door to infrastructure, where inference is deployed in production.
 
 **Skills this phase builds**
 
@@ -44,7 +44,7 @@ One table, from what is done to what waits. Every state is read from a grader, n
 | `t42-03-pacman` | imposed | Validate `pacman` at the perimeter of its subject, adding nothing | 42 subject, not published |
 | `t42-04-inception` | imposed | Validate `inception` at the perimeter of its subject, adding nothing | 42 subject, not published |
 | `go-01-basics` | added | Write tested Go the way Kubernetes projects do: table tests, interfaces and test doubles, cancellable concurrency without leaks, a line-based TCP server and an idempotent reconcile loop | not started · 5 exercises |
-| `ds-01-mapreduce-kv` | added | Write in Go a MapReduce whose coordinator hands a task to another worker after ten seconds of silence, then a linearizable key/value server whose Put runs at most once, a lock built on it, and a client that holds on a network that loses messages | not started, subject from MIT 6.5840 |
+| `ds-01-mapreduce-kv` | added | Write in Go a MapReduce whose coordinator hands a task to another worker after ten seconds of silence, then a linearizable key/value server whose Put runs at most once, a lock built on it, and a client that holds on a network that loses messages | 42 subject, not published |
 | `ops-02-control` | added | Admit then shed by the priority of two clients when the pool saturates, bring the service back from zero on the picker's queue while costing the cold start, and treat the GPU as a cluster resource, allocated through DRA and pulled from a failing node, all on a local Kubernetes with simulated servers | paused until the common core ends |
 | `pro-00-interviews` | proof | Pass infrastructure and platform interviews: live coding without help, debugging code you did not write, troubleshooting Linux and networks, designing numbers first, and telling your work in English | not started, subject written by hand |
 
