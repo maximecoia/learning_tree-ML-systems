@@ -2,7 +2,7 @@
 
 # Phase 6: Agents, network, the service
 
-`ms-06-service` · school milestones 7 and 8 · 5 sub-modules, 0 written · 0 exercises
+`ms-06-service` · school milestones 7 and 8 · 6 sub-modules, 0 written · 0 exercises
 
 The school's milestones 7 and 8, which close the common core. The agents and transcendence become service exercises there: cost per million tokens, latency per request, monitoring. It is an operator's view of a model, the one who pays the bill and carries the pager.
 
@@ -20,6 +20,7 @@ The school's milestones 7 and 8, which close the common core. The agents and tra
 | `t42-09-agent-smith` | imposed | Pass `agent smith` within the scope of its subject, and make its report carry the cost per million tokens of each model compared | 42 subject, not published |
 | `t42-10-answer-protocol` | imposed | Pass `answer protocol` as a group, in Go if the group agrees, a TCP server faithful to the protocol and two clients | 42 subject, not published |
 | `t42-11-transcendence` | imposed | Cross `transcendance` fast and cleanly, taking the serving and monitoring part, under a ceiling of 120 hours | 42 subject, not published |
+| `t42-12-resume` | imposed | Validate `ft_resume` at the perimeter of its subject, adding nothing | 42 subject, not published |
 | `go-02-controller` | added | Write a controller with controller-runtime like AIBrix's: a custom resource the API server validates, an owned Deployment reconciled without needless writes, a status, conditions and a finalizer, a pure scaling rule tested by table, then the loop closed on pod metrics, all graded by envtest under go test -race, without Docker | paused until the common core ends |
 
 Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.

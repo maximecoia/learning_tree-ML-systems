@@ -131,6 +131,11 @@ GLYPHS = {
       <text x="75" y="84" text-anchor="middle" font-family="Helvetica, Arial, sans-serif"
             font-size="44" font-weight="700" fill="#7ee0e0">42</text>
       <path d="M44 92 H106" stroke="#5a6b8c" stroke-width="3" stroke-dasharray="6 4"/>'''),
+    'ft_resume': ('FT_RESUME', '''
+      <rect x="50" y="34" width="50" height="64" rx="4" fill="#c9d1d9"/>
+      <circle cx="64" cy="50" r="7" fill="#5a6b8c"/>
+      <path d="M76 46 H92 M76 54 H88" stroke="#5a6b8c" stroke-width="3"/>
+      <path d="M58 68 H92 M58 76 H92 M58 84 H80" stroke="#0d1117" stroke-width="3"/>'''),
 }
 
 
