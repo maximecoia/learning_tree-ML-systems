@@ -30,6 +30,7 @@ What each sub-module points at, straight from the curriculum. Links only: why a 
 
 | Sub-module | Points at |
 |---|---|
+| `t42-09-agent-smith` | [Philipp Schmid, I deleted 90% of my harness (And It Got Better)](https://www.youtube.com/watch?v=AnUH-wLTizU) · video |
 | `go-02-controller` | [The Kubebuilder Book](https://book.kubebuilder.io/) · book<br>[Kubebuilder, Configuring EnvTest](https://book.kubebuilder.io/reference/envtest.html) · docs<br>[kubernetes-sigs/controller-runtime](https://github.com/kubernetes-sigs/controller-runtime) · repo<br>[Kubernetes, the Horizontal Pod Autoscaler](https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/) · docs<br>[vllm-project/aibrix/pkg/controller/kvcache/kvcache_controller.go](https://github.com/vllm-project/aibrix/blob/main/pkg/controller/kvcache/kvcache_controller.go) · repo<br>[vllm-project/aibrix/pkg/controller/podautoscaler/algorithm](https://github.com/vllm-project/aibrix/tree/main/pkg/controller/podautoscaler/algorithm) · repo<br>[vllm-project/aibrix/docs/source/designs/aibrix-autoscaler.rst](https://github.com/vllm-project/aibrix/blob/main/docs/source/designs/aibrix-autoscaler.rst) · docs<br>[llm-d/llm-d-router/blob/v1.0.0/pkg/epp/controller/pod_reconciler.go](https://github.com/llm-d/llm-d-router/blob/v1.0.0/pkg/epp/controller/pod_reconciler.go) · repo |
 | `t42-11-transcendence` | [OpenTelemetry, Python, Getting Started](https://opentelemetry.io/docs/languages/python/getting-started/) · docs |
 
