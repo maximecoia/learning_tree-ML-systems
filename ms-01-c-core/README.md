@@ -21,7 +21,7 @@ The four graded C projects of the school's common core. C sits under everything 
 | `c-03-gnl` | imposed | Read a stream line by line with state that survives between calls, from a file as from standard input, and without leaking | [c-03-gnl](c-03-gnl) · 1 project |
 | `c-04-pushswap` | imposed | Sort under a constrained set of operations with four strategies of distinct complexity classes, and defend each one's class by measurement | [c-04-pushswap](c-04-pushswap) · 1 project |
 
-Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
+Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
 
 ## Reading
 

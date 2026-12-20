@@ -51,6 +51,11 @@ sh-01-b2br/
 sh-02-netpractice/
 t42-*/
 
+# Courses that ask their solutions not be published. MIT 6.5840's general page:
+# « Please do not publish your code or make it available to current or future
+# 6.5840 students. » Its state shows on the phase page; the code stays private.
+ds-01-mapreduce-kv/
+
 # Loose scratch and third-party data, kept local. The notebooks are Zero to Hero
 # working copies and the dataset is Karpathy's, not this repository's work.
 /bigram.ipynb

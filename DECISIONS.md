@@ -16,6 +16,11 @@ opinion, and this repository tries not to publish those.
 9. [The school first, the rest grafted onto it](#the-school-first-the-rest-grafted-onto-it)
 10. [Why the roadmap has no dates](#why-the-roadmap-has-no-dates)
 11. [Why a phase is named by what it holds](#why-a-phase-is-named-by-what-it-holds)
+12. [Why the roadmap holds competences, not jobs](#why-the-roadmap-holds-competences-not-jobs)
+13. [Why the names are in English](#why-the-names-are-in-english)
+14. [Why the graded C is a phase of its own](#why-the-graded-c-is-a-phase-of-its-own)
+15. [Why Python comes before inference](#why-python-comes-before-inference)
+16. [Applying during the core, and what moved ahead](#applying-during-the-core-and-what-moved-ahead)
 
 Each section is dated. Where a plan of that day changed later, the section
 says so.
@@ -506,8 +511,8 @@ line.
 
 ## Why Python comes before inference
 
-L2 is written in Python, and the school's Python piscine is where Maxime
-really learns Python. So school milestone 4 became a phase of its own,
+On 2026-11-02: L2 is written in Python, and the school's Python piscine is
+where Maxime really learns Python. So school milestone 4 became a phase of its own,
 `ms-02-python-sysadmin`: the Python piscine, Born2beroot and NetPractice,
 ticked only once the campus intra validates them. Measured inference and L2
 come after it.
@@ -527,3 +532,48 @@ the same 96 sub-modules.
 What could be wrong: `ms-03-inference-basics` stays the phase in progress
 while the phase before it waits for the intra. If the piscine runs long, L2
 moves back with it.
+
+## Applying during the core, and what moved ahead
+
+On 2026-12-06 the plan changed its question. Some junior programs worth
+applying to close in February 2027, and one has been open since August 2026.
+Waiting for the end of the common core meant missing a cycle. So applications
+start in January 2027, and the work a recruiter can check moves ahead of the
+work only the roadmap needs.
+
+- The front door, `ops-01-operations`, now opens phase 4, before the school's
+  milestone 5. It serves llama-server as it is, without waiting for L2, and
+  its first public piece is an outage caused on purpose, with its
+  post-mortem. That day the repository held no operations work at all.
+- L2 waits until the first applications are sent. Its forty exercises are
+  done; only the write-up moves.
+- A minimal managed cloud enters `ops-01-operations`: 46 % of 45 French
+  postings read on 2026-10-07 named AWS or GCP. eBPF, named by none of 77
+  French postings, OpenTelemetry and Ansible stay out.
+
+On 2026-12-19 three junior postings were read against the roadmap: a Linux
+engineer graduate role at a trading firm, a junior SRE role, and an SRE
+early-talent role at a GPU cloud. Between them they name the operating
+system, virtual memory, sockets, the life cycle of a process, basic
+networking, tested code and an introduction to distributed systems. The
+curriculum graded none of it. Four sub-modules entered phase 4:
+
+| Sub-module | What the postings named | Its grader |
+|---|---|---|
+| `ci-01-tests` | tested code | GitHub Actions, and a mutation that proves the suite can fail |
+| `lnx-01-processes` | processes, `/proc`, sockets, diagnosing a Linux system | `./corriger` in a real Linux, and SadServers |
+| `ds-01-mapreduce-kv` | an introduction to distributed systems | MIT 6.5840's own tests, under `go test -race` |
+| `pro-00-interviews` | algorithms and data structures, in the background | LeetCode's judge |
+
+So the rule of [the school first](#the-school-first-the-rest-grafted-onto-it)
+gains a third case: during the core, an added module also enters when a
+posting I aim at names it in writing. Raft, labs 3A and 3B of 6.5840, enters
+only on that condition. The control layer, `ops-02-control`, and the Go
+controller, `go-02-controller`, stay paused until the core ends. They were
+paused on 2026-10-30, when the added layer asked for 320 to 380 hours against
+about 250.
+
+What could be wrong: three postings read on one day are a small sample. And
+the grader of `lnx-01-processes` is written by the roadmap's own author, the
+defect [the first decision](#borrowed-graders-not-written-lessons) names. A
+course that ships its own grader for the same ground would replace it.

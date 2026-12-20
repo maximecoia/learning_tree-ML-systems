@@ -20,7 +20,7 @@ What changes when a model leaves a single GPU and a single precision. bf16 bring
 | `cpp-11-modern` | added | Read what the compiler makes of a modern C++ program, moves, instantiation, constexpr, in the assembly and in the allocation count, write concurrent code against std::atomic's memory model, and spot a hidden allocation in a hot loop | not started · 8 exercises |
 | `dist-02-cs336` | added | Hand in CS336's assignment 2 and make its public suite pass, on parallelism and the collectives, Triton tests included: pytest skips them without a GPU, so a Mac does not validate them | planned, not written yet |
 
-Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
+Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
 
 ## Reading
 

@@ -20,7 +20,7 @@ The school's milestone 4: the Python piscine, born2beroot and netpractice. Pytho
 | `sh-01-b2br` | imposed | Administer a hardened machine, from encrypted partitioning to password policy, and be able to defend every choice: the subject's configuration files handed in and read, and the monitoring script run against command doubles | [sh-01-b2br](sh-01-b2br) · 1 project |
 | `sh-02-netpractice` | imposed | Split a network into subnets that satisfy a subject's constraints, and diagnose a configuration that does not route by naming the cause | [sh-02-netpractice](sh-02-netpractice) · 1 project |
 
-Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
+Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
 
 ## Reading
 

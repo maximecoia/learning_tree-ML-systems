@@ -47,7 +47,7 @@ Closed on 2 October 2026. The table stays as the record of what closed the phase
 | `mth-02-probability` | added | Simulate a distribution, hold it against its closed form, and know how many measurements it takes to tell two values apart | [mth-02-probability](mth-02-probability) · 6 exercises |
 | `mth-03-statistics` | added | Judge whether two series of measurements really differ, knowing how often you will be wrong | [mth-03-statistics](mth-03-statistics) · 6 exercises |
 
-Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
+Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
 
 ## Reading
 
