@@ -55,15 +55,17 @@ A few words recur on this page:
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
-Phase 3, [`ms-03-inference-basics`](ms-03-inference-basics), is the one in progress: **40 of 40 graded exercises** pass. It is paced by Maxime, L2 after the first applications; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) lists the work in order with the next step marked.
+Phase 4, [`ms-04-infrastructure`](ms-04-infrastructure), is the one in progress: **0 of 16 graded exercises** pass. It is paced by school milestone 5; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) lists the work in order with the next step marked.
 
 | Track | State | |
 |---|---|---|
-| Measuring performance | ✓ 16 of 16 exercises, complete | [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) |
-| Measured inference | ✓ 24 of 24 exercises, complete | [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) |
-| L2, the throughput and latency curve | a person grades it, not a terminal | [the phase page](ms-03-inference-basics/README.md#what-to-do-in-order) |
-
-The denominator leaves out `l2-01-curve` (a public write-up, graded by a reader, not by a terminal).
+| The front door, inference on Kubernetes | 0 of 7 exercises | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
+| The school's milestone 5 | 0 of 3 projects validated by the school · 0 of 4 exercises done ahead, kept out of this repository | [below](#the-42-common-core) |
+| Tests and CI | not started · graded by GitHub Actions, green or red on every push | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
+| Linux systems | not started · graded by `./corriger`, in a real Linux, and SadServers | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
+| Go | 0 of 5 exercises | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
+| The control layer, paused | paused until the common core ends | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
+| Interviews, in the background | not started · graded by LeetCode's judge, on cases nobody sees | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
 <!-- /compteurs -->
 
 ## The roadmap
@@ -71,7 +73,7 @@ The denominator leaves out `l2-01-curve` (a public write-up, graded by a reader,
 <!-- avancement: written by carte_phases.py from the graders. Do not edit by hand. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/roadmap-dark.svg">
-  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-foundations, closed on 2 Oct 2026; ms-01-c-core, milestones 1 to 3; ms-02-python-sysadmin, milestone 4; ms-03-inference-basics, 40 of 40 exercises; ms-04-infrastructure, milestone 5; ms-05-contribution, milestone 6; ms-06-service, milestones 7 and 8; ms-07-cpu, after the core; ms-08-profiling, after the core; ms-09-kernel, after the core; ms-10-cuda, after the core; ms-11-scale, after the core.">
+  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-foundations, closed on 2 Oct 2026; ms-01-c-core, milestones 1 to 3; ms-02-python-sysadmin, milestone 4; ms-03-inference-basics, Maxime, L2 after the first applications; ms-04-infrastructure, 0 of 16 exercises; ms-05-contribution, milestone 6; ms-06-service, milestones 7 and 8; ms-07-cpu, after the core; ms-08-profiling, after the core; ms-09-kernel, after the core; ms-10-cuda, after the core; ms-11-scale, after the core.">
 </picture>
 <!-- /avancement -->
 
@@ -81,9 +83,9 @@ The denominator leaves out `l2-01-curve` (a public write-up, graded by a reader,
 | [`ms-01-c-core`](ms-01-c-core)<br>the graded C of the common core | school milestones 1 to 3 | libft, ft_printf, get_next_line and push_swap, ticked here once the school's intra validates them | 4 |
 | [`ms-02-python-sysadmin`](ms-02-python-sysadmin)<br>Python, administration, network | school milestone 4 | the Python piscine, Born2beroot and NetPractice, ticked here once the school's intra validates them | 3 |
 | **[`ms-03-inference-basics`](ms-03-inference-basics)**<br>measured inference, the basics | Maxime, L2 after the first applications | the saturation curve of an unknown inference server produced in half a day | 11 |
-| [`ms-04-infrastructure`](ms-04-infrastructure)<br>school and the front door | school milestone 5 | milestone 5, then the Inception stack ported to Kubernetes, serving llama-server with its metrics in Prometheus, Go, and the inference control layer on simulated servers | 6 |
-| [`ms-05-contribution`](ms-05-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane, and interview preparation | 13 |
-| [`ms-06-service`](ms-06-service)<br>agents, network, the service | school milestones 7 and 8 | milestones 7 and 8, with the cost per million tokens of every model in Agent Smith's report, a Kubernetes controller in Go, then the last imposed project, crossed fast, taking its serving and monitoring part | 5 |
+| [`ms-04-infrastructure`](ms-04-infrastructure)<br>school and the front door | school milestone 5 | llama-server on Kubernetes with its metrics in Prometheus and an outage written up, before milestone 5 opens; then tests and CI, Linux systems, milestone 5, the Inception stack ported to Kubernetes and Go, with interview practice alongside; the inference control layer paused until the common core ends | 9 |
+| [`ms-05-contribution`](ms-05-contribution)<br>the school's AI projects, entering vLLM | school milestone 6 | milestone 6, starvation measured in Codexion under FIFO and EDF, a first pull request in AIBrix, the vLLM organisation's Kubernetes control plane | 12 |
+| [`ms-06-service`](ms-06-service)<br>agents, network, the service | school milestones 7 and 8 | milestones 7 and 8, with the cost per million tokens of every model in Agent Smith's report, a Kubernetes controller in Go paused until the common core ends, then the last imposed project, crossed fast, taking its serving and monitoring part | 5 |
 | [`ms-07-cpu`](ms-07-cpu)<br>the C engine, parallelism on CPU | after the common core | the school's specialisation, the inference engine in C, the C++ modules up to vectors, then a thread pool, the cost of a lock, SIMD lanes and a task scheduler, measured | 11 |
 | [`ms-08-profiling`](ms-08-profiling)<br>profiling, predict then measure | after the common core | the regime of a workload predicted before it is measured, an unknown Nsight timeline read in ten minutes, the L4 profile, a GPU MODE ranking and the rest of the C++ modules | 11 |
 | [`ms-09-kernel`](ms-09-kernel)<br>the first kernel, in CUDA and Triton | after the common core | from philosophers to warps, the first CUDA kernels and their divergence, then Triton from vector addition to matmul, with a written measurement note | 6 |
@@ -144,8 +146,8 @@ modules carry their school badge above instead.
 |---|---|
 | [Phase&nbsp;0](ms-00-foundations) | <img src="assets/badges/roadmap/py-foundations.svg" width="72" alt="PYTHON FOUNDATION, earned" title="PYTHON FOUNDATION, earned"> <img src="assets/badges/roadmap/ms-maths.svg" width="72" alt="MATHS, earned" title="MATHS, earned"> <img src="assets/badges/roadmap/rte-route-l1.svg" width="72" alt="ROUTE TO L1, earned" title="ROUTE TO L1, earned"> <img src="assets/badges/roadmap/l1-deliverable.svg" width="72" alt="L1 · A GPT, earned" title="L1 · A GPT, earned"> |
 | [Phase&nbsp;3](ms-03-inference-basics) | <img src="assets/badges/roadmap/mes-performance.svg" width="72" alt="MEASUREMENT, earned" title="MEASUREMENT, earned"> <img src="assets/badges/roadmap/inf-measure.svg" width="72" alt="INFERENCE, earned" title="INFERENCE, earned"> <img src="assets/badges/roadmap/l2-deliverable-locked.svg" width="72" alt="L2 · THE CURVE, not yet" title="L2 · THE CURVE, not yet"> |
-| [Phase&nbsp;4](ms-04-infrastructure) | <img src="assets/badges/roadmap/go-basics-locked.svg" width="72" alt="GO, not yet" title="GO, not yet"> <img src="assets/badges/roadmap/ops-operations-locked.svg" width="72" alt="KUBERNETES, not yet" title="KUBERNETES, not yet"> <img src="assets/badges/roadmap/ops-control-locked.svg" width="72" alt="CONTROL LAYER, not yet" title="CONTROL LAYER, not yet"> |
-| [Phase&nbsp;5](ms-05-contribution) | <img src="assets/badges/roadmap/inf-speculative-locked.svg" width="72" alt="SPECULATIVE, not yet" title="SPECULATIVE, not yet"> <img src="assets/badges/roadmap/inf-memory-locked.svg" width="72" alt="MEMORY, not yet" title="MEMORY, not yet"> <img src="assets/badges/roadmap/inf-vllm-locked.svg" width="72" alt="VLLM, not yet" title="VLLM, not yet"> <img src="assets/badges/roadmap/l3-deliverable-locked.svg" width="72" alt="L3 · CONTRIB, not yet" title="L3 · CONTRIB, not yet"> <img src="assets/badges/roadmap/pro-interviews-locked.svg" width="72" alt="INTERVIEWS, not yet" title="INTERVIEWS, not yet"> |
+| [Phase&nbsp;4](ms-04-infrastructure) | <img src="assets/badges/roadmap/go-basics-locked.svg" width="72" alt="GO, not yet" title="GO, not yet"> <img src="assets/badges/roadmap/ops-operations-locked.svg" width="72" alt="KUBERNETES, not yet" title="KUBERNETES, not yet"> <img src="assets/badges/roadmap/ci-tests-locked.svg" width="72" alt="TESTS · CI, not yet" title="TESTS · CI, not yet"> <img src="assets/badges/roadmap/lnx-systems-locked.svg" width="72" alt="LINUX, not yet" title="LINUX, not yet"> <img src="assets/badges/roadmap/ops-control-locked.svg" width="72" alt="CONTROL LAYER, not yet" title="CONTROL LAYER, not yet"> <img src="assets/badges/roadmap/pro-interviews-locked.svg" width="72" alt="INTERVIEWS, not yet" title="INTERVIEWS, not yet"> |
+| [Phase&nbsp;5](ms-05-contribution) | <img src="assets/badges/roadmap/inf-speculative-locked.svg" width="72" alt="SPECULATIVE, not yet" title="SPECULATIVE, not yet"> <img src="assets/badges/roadmap/inf-memory-locked.svg" width="72" alt="MEMORY, not yet" title="MEMORY, not yet"> <img src="assets/badges/roadmap/inf-vllm-locked.svg" width="72" alt="VLLM, not yet" title="VLLM, not yet"> <img src="assets/badges/roadmap/l3-deliverable-locked.svg" width="72" alt="L3 · CONTRIB, not yet" title="L3 · CONTRIB, not yet"> |
 | [Phase&nbsp;6](ms-06-service) | <img src="assets/badges/roadmap/go-controller-locked.svg" width="72" alt="GO CONTROLLER, not yet" title="GO CONTROLLER, not yet"> |
 | [Phase&nbsp;7](ms-07-cpu) | <img src="assets/badges/roadmap/c-inference-engine-locked.svg" width="72" alt="C ENGINE, not yet" title="C ENGINE, not yet"> <img src="assets/badges/roadmap/c-concurrency-locked.svg" width="72" alt="CONCURRENCY, not yet" title="CONCURRENCY, not yet"> <img src="assets/badges/roadmap/cs149-cpu-locked.svg" width="72" alt="CS149 · CPU, not yet" title="CS149 · CPU, not yet"> |
 | [Phase&nbsp;8](ms-08-profiling) | <img src="assets/badges/roadmap/par-profiling-locked.svg" width="72" alt="PROFILING, not yet" title="PROFILING, not yet"> <img src="assets/badges/roadmap/l4-deliverable-locked.svg" width="72" alt="L4 · PROFILE, not yet" title="L4 · PROFILE, not yet"> <img src="assets/badges/roadmap/gpu-competition-locked.svg" width="72" alt="GPU MODE, not yet" title="GPU MODE, not yet"> |
@@ -244,8 +246,9 @@ push_swap on 25 November. They come in as handed in.
 
 ### Phase 3, measured inference, the basics
 
-**In progress.** Its forty exercises pass their graders, as the counters above
-show. What is left is L2.
+**Exercises done, L2 waiting.** Its forty exercises pass their graders, as
+[its page](ms-03-inference-basics/README.md#what-to-do-in-order) shows. What is
+left is L2, which comes after the first applications.
 
 - **[Measurement](ms-03-inference-basics/README.md#what-to-do-in-order)**: a
   stopwatch that ignores warm-up and noise, orders of magnitude estimated
@@ -259,17 +262,38 @@ show. What is left is L2.
 - **L2, the curve**, still to come: the throughput and latency of an unknown
   inference server, published with its protocol, its breaking point and the
   physical limit that sets it. A reader grades it, not a terminal. It waits
-  for the end of the Python piscine.
+  for the first applications.
 
-### Phases 4 to 11
+### Phase 4, the school and the front door
+
+**In progress**, and the counters above follow it. The added work opens
+before the school's milestone 5, and
+[the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) lists it
+in the order it is done.
+
+- **[The front door](ms-04-infrastructure/README.md#what-to-do-in-order)**:
+  llama-server on a local Kubernetes with its metrics in Prometheus, then an
+  outage caused on purpose, its alert and its blameless post-mortem. Then the
+  Inception stack ported to the cluster, the curve replayed, and Helm,
+  Terraform, a CI and a managed cloud.
+- **Tests and CI**, then **Linux systems**: a pytest suite on push_swap run
+  by GitHub Actions, then processes, signals, `/proc`, a TCP server with
+  `poll`, and broken servers repaired on SadServers.
+- **The school's milestone 5**: A-Maze-ing, Pac Man and Inception.
+- **Go**, before The Answer Protocol, and **interviews** in the background.
+- **The control layer** keeps its place and is paused until the common core
+  ends.
+
+### Phases 5 to 11
 
 **Not started**, except the first exercise of phase 7's
 [inference engine in C](ms-07-cpu/c-06-engine), its model loader, written
-ahead. Phases 4 to 6 follow the school's milestones 5 to 8, each with work
-grafted onto a project: Kubernetes, Go, a first pull request in the vLLM
-organisation. Phases 7 to 11 come after the common core: the CPU, profiling,
-the first kernels, CUDA down to the assembly, then several GPUs. The
-[roadmap table](#the-roadmap) says what each one buys.
+ahead. Phases 5 and 6 follow the school's milestones 6 to 8, each with work
+grafted onto a project: a first pull request in the vLLM organisation, the
+cost per million tokens in Agent Smith's report. Phase 6's Go controller is
+paused until the common core ends. Phases 7 to 11 come after the common core:
+the CPU, profiling, the first kernels, CUDA down to the assembly, then several
+GPUs. The [roadmap table](#the-roadmap) says what each one buys.
 
 ## How it is built
 
@@ -378,7 +402,7 @@ ms-02-python-sysadmin/     Python, administration, network, school milestone 4
     t42-01-piscine-python/ the Python piscine, its validated modules
     sh-01-b2br/            Born2beroot, validated, rebuilt on a Mac
     sh-02-netpractice/     NetPractice, validated, the project explained
-ms-03-inference-basics/    measured inference, the basics, in progress
+ms-03-inference-basics/    measured inference, the basics, Maxime, L2 after the first applications
     README.md              its sub-modules in the order of the work, and their state
     mes-01-stopwatch/      a function timed without being fooled by noise or warm-up
     mes-02-magnitudes/     orders of magnitude, estimated before any code

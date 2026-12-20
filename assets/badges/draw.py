@@ -181,6 +181,13 @@ MODULES = {
       <circle cx="88" cy="58" r="4.5" fill="{O}"/>'''),
     'l2-deliverable': ('L2 · THE CURVE', 'proof', big('L2', 46, '#e3b341', 82)),
     'go-basics': ('GO', 'added', big('Go', 44, '#00add8', 80)),
+    'ci-tests': ('TESTS · CI', 'added', f'''
+      <circle cx="75" cy="62" r="25" fill="none" stroke="{S}" stroke-width="5"/>
+      <path d="M62 63 l9 9 l17 -20" fill="none" stroke="{G}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'''),
+    'lnx-systems': ('LINUX', 'added', f'''
+      <rect x="40" y="38" width="70" height="50" rx="5" fill="{D}" stroke="{S}" stroke-width="3"/>
+      <path d="M50 54 l9 7 l-9 7" fill="none" stroke="{T}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M64 72 h18" stroke="{Y}" stroke-width="4" stroke-linecap="round"/>'''),
     'ops-operations': ('KUBERNETES', 'added', f'''
       <circle cx="75" cy="62" r="25" fill="#326ce5"/>
       <circle cx="75" cy="62" r="11" fill="none" stroke="#fff" stroke-width="3.5"/>

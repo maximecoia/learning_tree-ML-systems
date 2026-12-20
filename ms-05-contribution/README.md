@@ -2,7 +2,7 @@
 
 # Phase 5: The school's AI projects, entering vLLM
 
-`ms-05-contribution` · school milestone 6 · 13 sub-modules, 0 written · 0 exercises
+`ms-05-contribution` · school milestone 6 · 12 sub-modules, 0 written · 0 exercises
 
 The school's milestone 6 and the entry into the code of vLLM, a reference open-source inference engine. Speculative decoding, PagedAttention and memory fragmentation are read there in the real code. The phase aims at a first reviewed contribution to AIBrix, the Kubernetes control plane of the vLLM organization.
 
@@ -28,9 +28,8 @@ The school's milestone 6 and the entry into the code of vLLM, a reference open-s
 | `inf-14-first-pr` | added | Open a first pull request in AIBrix, a fix under 150 lines with its table test, DCO-signed and titled the project's way, and follow its review to a merge or to a refusal whose reason is understood | planned, not written yet |
 | `inf-15-pick-issue` | added | Pick an AIBrix defect in routing, autoscaling or caching, find it oneself when labelled issues are taken, and justify the choice by the expected gain and by what is within reach | planned, not written yet |
 | `l3-01-contribution` | proof | Open a pull request in the vLLM organisation's inference stack, AIBrix first, engage its review, and publish the measured gain it brings | planned, not written yet |
-| `pro-00-interviews` | proof | Pass infrastructure and platform interviews: live coding without help, debugging code you did not write, troubleshooting Linux and networks, designing numbers first, and telling your work in English | planned, not written yet |
 
-Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
+Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
 
 ## Reading
 
@@ -49,7 +48,6 @@ What each sub-module points at, straight from the curriculum. Links only: why a 
 | `inf-14-first-pr` | [vLLM, Contributing to vLLM, Pull Requests & Code Reviews](https://docs.vllm.ai/en/latest/contributing/#pull-requests-code-reviews) · docs<br>[vllm-project/aibrix/pull/3018](https://github.com/vllm-project/aibrix/pull/3018) · repo<br>[Google, Engineering Practices, code review](https://google.github.io/eng-practices/) · docs |
 | `inf-15-pick-issue` | [vLLM, Labels](https://docs.vllm.ai/en/latest/contributing/labels/) · docs<br>[vLLM, Contributing to vLLM, Job Board](https://docs.vllm.ai/en/latest/contributing/#job-board) · docs |
 | `l3-01-contribution` | [vllm-project/vllm/.github/PULL_REQUEST_TEMPLATE.md](https://github.com/vllm-project/vllm/blob/main/.github/PULL_REQUEST_TEMPLATE.md) · docs<br>[llm-d/llm-d](https://github.com/llm-d/llm-d) · repo<br>[vllm-project/aibrix](https://github.com/vllm-project/aibrix) · repo<br>[kvcache-ai/Mooncake](https://github.com/kvcache-ai/Mooncake) · repo |
-| `pro-00-interviews` | [NeetCode, the 150 list](https://neetcode.io/practice) · course<br>[mxssl/sre-interview-prep-guide](https://github.com/mxssl/sre-interview-prep-guide) · repo<br>[upgundecha/howtheysre](https://github.com/upgundecha/howtheysre) · repo<br>[SadServers](https://sadservers.com/) · course<br>[Google, SRE Workbook, Non-Abstract Large System Design](https://sre.google/workbook/non-abstract-design/) · book<br>[Martin Kleppmann, Designing Data-Intensive Applications](https://dataintensive.net/) · book<br>[Gergely Orosz, The Software Engineer's Guidebook](https://www.engguidebook.com/) · book<br>[Julia Evans, How to ask good questions](https://jvns.ca/blog/good-questions/) · article<br>[Simon Willison, Here's how I use LLMs to help me write code](https://simonwillison.net/2025/Mar/11/using-llms-for-code/) · article<br>[Google, Technical Writing One and Two](https://developers.google.com/tech-writing) · course<br>[Philip Kiely, Inference Engineering](https://www.baseten.co/inference-engineering/book/appendix-a-inference-glossary/) · book<br>[anthropics/original_performance_takehome](https://github.com/anthropics/original_performance_takehome) · repo |
 
 ---
 

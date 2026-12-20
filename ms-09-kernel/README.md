@@ -21,7 +21,7 @@ The step from CPU to GPU, through the first kernels. The school's philosophers s
 | `tri-03-matmul` | added | Write a tiled Triton matmul whose tile size is justified by a count, and compare it with the reference on a bounded case | planned, not written yet |
 | `tri-04-report` | added | Write the note that says what was measured, under which protocol, and what the measurement does not allow you to conclude | planned, not written yet |
 
-Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
+Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
 
 ## Reading
 

@@ -17,7 +17,7 @@ Language-model inference seen as a system: a server, a load, numbers. The phase 
 
 ## What to do, in order
 
-One table, from what is done to what waits. Every state is read from a grader, never from the presence of a file: `./exo` runs the curriculum's checkers. The first row without a tick is the work of today, marked →.
+Not the phase in progress. Its graded exercises are done, and what is left waits for the window given at the top of this page. Every state is read from a grader, never from the presence of a file: `./exo` runs the curriculum's checkers.
 
 | | Step | State | What grades it | Where |
 |---|---|---|---|---|
@@ -49,7 +49,7 @@ One table, from what is done to what waits. Every state is read from a grader, n
 | `inf-07-saturation` | added | Sweep an inference server's concurrency to its breaking point, locate that point by a rule stated in advance, and name the physical limit that sets it with the numbers that prove it | [inf-07-saturation](inf-07-saturation) · 3 exercises |
 | `l2-01-curve` | proof | Publish an inference server's throughput and latency curve, with its protocol, its breaking point and the physical limit that sets it, and defend it without the code in front of you | not started |
 
-Rows follow the order of the work; work done alongside the sequence comes last. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
+Rows follow the order of the work; paused work comes after it, then work done alongside the sequence. Every English sentence on this page is translated from the curriculum's French and stored with a fingerprint of its source, so a changed source stops the page from being rebuilt.
 
 ## Reading
 
