@@ -181,6 +181,11 @@ MODULES = {
       <circle cx="88" cy="58" r="4.5" fill="{O}"/>'''),
     'l2-deliverable': ('L2 · THE CURVE', 'proof', big('L2', 46, '#e3b341', 82)),
     'go-basics': ('GO', 'added', big('Go', 44, '#00add8', 80)),
+    'ds-intro': ('DISTRIBUTED', 'added', f'''
+      <path d="M75 40 L48 80 M75 40 L102 80 M48 80 H102" stroke="{M}" stroke-width="3"/>
+      <circle cx="75" cy="40" r="9" fill="{T}"/><circle cx="48" cy="80" r="9" fill="{S}"/>
+      <circle cx="102" cy="80" r="9" fill="{S}"/>
+      <path d="M60 56 l-4 6 M90 56 l4 6" stroke="{O}" stroke-width="3" stroke-linecap="round"/>'''),
     'ci-tests': ('TESTS · CI', 'added', f'''
       <circle cx="75" cy="62" r="25" fill="none" stroke="{S}" stroke-width="5"/>
       <path d="M62 63 l9 9 l17 -20" fill="none" stroke="{G}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>'''),
