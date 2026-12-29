@@ -1,0 +1,8 @@
+# The list of files to apply. From ex00/: kubectl apply -k k8s/inference
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: inference
+resources:
+  - namespace.yaml
+  - llama.yaml
+  - prometheus.yaml
