@@ -1,0 +1,1 @@
+{"status":"success","data":{"alerts":[{"labels":{"alertname":"ErrorBudgetBurn","instance":"llama.inference.svc.cluster.local:8080","job":"llama","severity":"page"},"annotations":{"summary":"The inference server spends its error budget 14.4 times too fast"},"state":"firing","activeAt":"2026-12-30T12:50:48.552964699Z","value":"1.9999999999999996e-01"}]}}

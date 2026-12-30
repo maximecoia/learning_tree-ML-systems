@@ -1,0 +1,84 @@
+# The file prometheus.yml, stored in the cluster.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+data:
+  prometheus.yml: |
+    global:
+      evaluation_interval: 1s
+    rule_files:
+      - /etc/prometheus/alerts.yml
+    scrape_configs:
+      - job_name: llama
+        scrape_interval: 1s
+        static_configs:
+          - targets: ["llama.inference.svc.cluster.local:8080"]
+  alerts.yml: |
+    groups:
+      - name: availability
+        rules:
+          # Objective: 99 % of the reads succeed. Fires when 1 % left
+          # is spent 14.4 times too fast.
+          - alert: ErrorBudgetBurn
+            expr: (1 - avg_over_time(up{job="llama"}[10s])) > 14.4 * (1 - 0.99)
+            labels:
+              severity: page
+            annotations:
+              summary: The inference server spends its error budget 14.4 times too fast
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: prometheus
+spec:
+  selector:
+    app: prometheus
+  ports:
+    - port: 9090
+      targetPort: 9090
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: prometheus
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus
+  template:
+    metadata:
+      labels:
+        app: prometheus
+    spec:
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.5.0
+          ports:
+            - containerPort: 9090
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9090
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: 9090
+            periodSeconds: 10
+          # prometheus.yml appears in this folder, where the image looks for it.
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus
+      volumes:
+        - name: config
+          configMap:
+            name: prometheus-config

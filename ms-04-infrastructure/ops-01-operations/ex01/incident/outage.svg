@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 770 388" role="img" font-family="system-ui, -apple-system, Segoe UI, sans-serif">
+<title>Unavailable for 6 seconds, 8 requests lost</title>
+<rect width="770" height="388" rx="8" fill="#ffffff"/>
+<text x="20" y="32" fill="#191919" font-size="17" text-anchor="start" font-weight="600">One deleted pod: 6 seconds unavailable, 8 requests lost</text>
+<text x="20" y="53" fill="#666666" font-size="13" text-anchor="start" font-weight="400">Requests finished per second, sent by four clients</text>
+<rect x="20" y="68" width="11" height="11" rx="2" fill="#257de0"/>
+<text x="37" y="78" fill="#666666" font-size="13" text-anchor="start" font-weight="400">answered</text>
+<rect x="112" y="68" width="11" height="11" rx="2" fill="#f47230"/>
+<text x="129" y="78" fill="#666666" font-size="13" text-anchor="start" font-weight="400">failed</text>
+<rect x="228" y="98" width="180" height="232" fill="#f3f3f3"/>
+<path d="M48 262H738" stroke="#e7e7e7"/>
+<text x="38" y="266" fill="#666666" font-size="12" text-anchor="end" font-weight="400">2</text>
+<path d="M48 194H738" stroke="#e7e7e7"/>
+<text x="38" y="198" fill="#666666" font-size="12" text-anchor="end" font-weight="400">4</text>
+<text x="38" y="334" fill="#666666" font-size="12" text-anchor="end" font-weight="400">0</text>
+<path fill="#257de0" d="M54.0 330V232q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="63.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">36</text>
+<path fill="#257de0" d="M114.0 330V300q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="123.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">38</text>
+<path fill="#257de0" d="M144.0 330V232q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="183.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">40</text>
+<path fill="#257de0" d="M234.0 330V296q0 0 0 0h18q0 0 0 0V330z"/>
+<path fill="#f47230" d="M234.0 294V164q0 -4 4 -4h10q4 0 4 4V294z"/>
+<text x="243.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">42</text>
+<text x="303.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">44</text>
+<text x="363.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">46</text>
+<path fill="#f47230" d="M384.0 330V198q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="423.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">48</text>
+<path fill="#257de0" d="M474.0 330V198q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="483.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">50</text>
+<text x="543.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">52</text>
+<path fill="#257de0" d="M564.0 330V198q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="603.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">54</text>
+<path fill="#257de0" d="M624.0 330V198q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="663.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">56</text>
+<path fill="#257de0" d="M684.0 330V266q0 -4 4 -4h10q4 0 4 4V330z"/>
+<path fill="#257de0" d="M714.0 330V266q0 -4 4 -4h10q4 0 4 4V330z"/>
+<text x="723.0" y="348" fill="#666666" font-size="12" text-anchor="middle" font-weight="400">58</text>
+<path d="M48 330H738" stroke="#c2c2c2"/>
+<text x="738" y="370" fill="#666666" font-size="12" text-anchor="end" font-weight="400">second of the capture</text>
+<text x="318.0" y="116" fill="#191919" font-size="13" text-anchor="middle" font-weight="600">unavailable, 6 s</text>
+<text x="234" y="151" fill="#191919" font-size="13" text-anchor="start" font-weight="400">pod deleted, 4 cut</text>
+<text x="404" y="185" fill="#191919" font-size="13" text-anchor="end" font-weight="400">4 time out</text>
+<text x="474" y="185" fill="#191919" font-size="13" text-anchor="start" font-weight="400">first answers</text>
+</svg>

@@ -1,0 +1,5 @@
+# The room every object of this folder lives in.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: inference

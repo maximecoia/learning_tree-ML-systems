@@ -21,7 +21,7 @@ One table, from what is done to what waits. Every state is read from a grader, n
 
 | | Step | State | What grades it | Where |
 |---|---|---|---|---|
-| → | `ops-01-operations` | 1 of 7 · 6 not handed in | its grader, through `./exo` | [ops-01-operations](ops-01-operations) |
+| → | `ops-01-operations` | 2 of 7 · 5 not handed in | its grader, through `./exo` | [ops-01-operations](ops-01-operations) |
 |  | `t42-02-amazeing` | 0 of 4 · 4 not handed in · on the school's calendar | its grader, through `./exo` | 42 subject, not published |
 |  | `ci-01-tests` | not started · not counted here | GitHub Actions, green or red on every push | its subject, written by hand outside the curriculum |
 |  | `lnx-01-processes` | not started · not counted here | `./corriger`, in a real Linux, and SadServers | its subject, written by hand outside the curriculum |

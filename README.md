@@ -55,11 +55,11 @@ A few words recur on this page:
 ## Where the work stands
 
 <!-- compteurs: written by carte_phases.py from the graders. Do not edit by hand. -->
-Phase 4, [`ms-04-infrastructure`](ms-04-infrastructure), is the one in progress: **1 of 16 graded exercises** pass. It is paced by school milestone 5; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) lists the work in order with the next step marked.
+Phase 4, [`ms-04-infrastructure`](ms-04-infrastructure), is the one in progress: **2 of 16 graded exercises** pass. It is paced by school milestone 5; [`ms-00-foundations`](ms-00-foundations) closed on 2 October 2026. Every number in this section is read from a grader by `carte_phases.py`, except that an exercise of a school project counts only once the school validates the project, and [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) lists the work in order with the next step marked.
 
 | Track | State | |
 |---|---|---|
-| The front door, inference on Kubernetes | 1 of 7 exercises | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
+| The front door, inference on Kubernetes | 2 of 7 exercises | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
 | The school's milestone 5 | 0 of 3 projects validated by the school · 0 of 4 exercises done ahead, kept out of this repository | [below](#the-42-common-core) |
 | Tests and CI | not started · graded by GitHub Actions, green or red on every push | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
 | Linux systems | not started · graded by `./corriger`, in a real Linux, and SadServers | [the phase page](ms-04-infrastructure/README.md#what-to-do-in-order) |
@@ -74,7 +74,7 @@ Phase 4, [`ms-04-infrastructure`](ms-04-infrastructure), is the one in progress:
 <!-- avancement: written by carte_phases.py from the graders. Do not edit by hand. -->
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/roadmap-dark.svg">
-  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-foundations, closed on 2 Oct 2026; ms-01-c-core, milestones 1 to 3; ms-02-python-sysadmin, milestone 4; ms-03-inference-basics, Maxime, L2 after the first applications; ms-04-infrastructure, 1 of 16 exercises; ms-05-contribution, milestone 6; ms-06-service, milestones 7 and 8; ms-07-cpu, after the core; ms-08-profiling, after the core; ms-09-kernel, after the core; ms-10-cuda, after the core; ms-11-scale, after the core.">
+  <img src="assets/roadmap-light.svg" width="100%" alt="The roadmap: ms-00-foundations, closed on 2 Oct 2026; ms-01-c-core, milestones 1 to 3; ms-02-python-sysadmin, milestone 4; ms-03-inference-basics, Maxime, L2 after the first applications; ms-04-infrastructure, 2 of 16 exercises; ms-05-contribution, milestone 6; ms-06-service, milestones 7 and 8; ms-07-cpu, after the core; ms-08-profiling, after the core; ms-09-kernel, after the core; ms-10-cuda, after the core; ms-11-scale, after the core.">
 </picture>
 <!-- /avancement -->
 
