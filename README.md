@@ -287,8 +287,8 @@ in the order it is done.
   Inception stack ported to the cluster, the curve replayed, and Helm,
   Terraform, a CI and a managed cloud.
 - **Tests and CI**, then **Linux systems**: a pytest suite on push_swap run
-  by GitHub Actions, then processes, signals, `/proc`, a TCP server with
-  `poll`, and broken servers repaired on SadServers.
+  by GitHub Actions, then processes, pipes, signals and `/proc` in C, and
+  broken servers repaired on SadServers.
 - **The school's milestone 5**: A-Maze-ing, Pac Man and Inception.
 - **Go**, before The Answer Protocol, then **distributed systems**: MIT
   6.5840's MapReduce and key/value server, graded by the course's own tests.
