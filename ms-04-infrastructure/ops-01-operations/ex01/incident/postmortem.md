@@ -7,7 +7,7 @@ unavailability: 6 s
 failed requests: 8
 ```
 
-The outage was caused on purpose on December 30, 2026, on a local Kubernetes cluster, to measure what it costs. Four clients send requests without a pause. The seconds are those of the capture, `restart.csv`.
+The outage was caused on purpose on December 30, 2026, on a local Kubernetes cluster, to measure what it costs. Four clients send requests without a pause. The seconds are those of the capture, `restart.csv`. The 6 seconds stop when the failures end: the first answers came back 8 seconds after the deletion.
 
 ![Requests answered and failed per second around the outage](outage.svg)
 
