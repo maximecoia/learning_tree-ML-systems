@@ -32,7 +32,7 @@ Closed on 2 October 2026. The table stays as the record of what closed the phase
 | ✓ | L1, part 1 of 2: `gpt.py`, written from a blank file, passes the acceptance test | ✓ 7 of 7 gates · gate 7 on `verne` | `verifier.py`, [the gates](../README.md#the-acceptance-test) | lands here with the model |
 | ✓ | L1, part 2 of 2: the public write-up, `l1-01-gpt-corpus`. The chosen corpus, the run, both curves, unsorted samples and the report | ✓ validated on 2 October 2026 · not counted here | a reader, who replays it without asking a question: [what it holds](../README.md#what-closes-l1) | [l1-01-gpt-corpus](l1-01-gpt-corpus) |
 
-**Alongside, in the background.** The curriculum files these under a `fil` named « Maths en fond »: work that runs beside the sequence rather than as a step of it. `mth-01-algebra` ✓ 8 of 8 · `mth-02-probability` ✓ 6 of 6 · `mth-03-statistics` ✓ 6 of 6.
+**Alongside, in the background.** Work that runs beside the sequence rather than as a step of it. `mth-01-algebra` ✓ 8 of 8 · `mth-02-probability` ✓ 6 of 6 · `mth-03-statistics` ✓ 6 of 6.
 
 ## What each sub-module covers
 

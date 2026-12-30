@@ -1,0 +1,2 @@
+# Notebooks carry their outputs, so GitHub counted them as the main language.
+*.ipynb linguist-documentation

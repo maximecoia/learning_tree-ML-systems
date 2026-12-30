@@ -5,7 +5,7 @@
 **From a blank file to a contribution in an inference engine.**<br>
 The public trace of a roadmap toward ML systems, kept as the work happens.
 
-<img src="https://skillicons.dev/icons?i=py,pytorch,c,git,githubactions" alt="Python, PyTorch, C, Git and GitHub Actions"><br>
+<img src="https://skillicons.dev/icons?i=py,pytorch,c,linux,docker,kubernetes,prometheus,git,githubactions" alt="Python, PyTorch, C, Linux, Docker, Kubernetes, Prometheus, Git and GitHub Actions"><br>
 <sub>in use now</sub>
 
 `bases` → `inference` → `infrastructure` → `contribution` → `service` → `CPU` → `profiling` → `kernel` → `CUDA` → `scale`
@@ -13,6 +13,14 @@ The public trace of a roadmap toward ML systems, kept as the work happens.
 </div>
 
 ---
+
+## Start here
+
+| Project | What it shows |
+|---|---|
+| **[A model server on Kubernetes, broken on purpose](ms-04-infrastructure/ops-01-operations/README.md)** | llama-server read by Prometheus, with its only pod deleted under load. Clients lost 8 requests in 6 seconds, then 1 and 3 with two replicas. [The post-mortem](ms-04-infrastructure/ops-01-operations/ex01/incident/postmortem.md) |
+| **[A GPT trained on Jules Verne](ms-00-foundations/l1-01-gpt-corpus)** | 164,065 parameters, attention written by hand, dev loss 1.7480 against 2.3928 for a counted bigram. Data, configuration and weights are published |
+| **[Born2beroot](ms-02-python-sysadmin/sh-01-b2br)** | A Debian server installed by hand: encrypted partitions, a firewall, a strict sudo and password policy, and a monitoring script |
 
 ## What this is
 
@@ -273,8 +281,9 @@ before the school's milestone 5, and
 in the order it is done.
 
 - **[The front door](ms-04-infrastructure/README.md#what-to-do-in-order)**:
-  llama-server on a local Kubernetes with its metrics in Prometheus, then an
-  outage caused on purpose, its alert and its blameless post-mortem. Then the
+  [the server and its outage](ms-04-infrastructure/ops-01-operations/README.md) are done: llama-server
+  on a local Kubernetes with its metrics in Prometheus, then an outage caused
+  on purpose, its alert and its blameless post-mortem. Still to come: the
   Inception stack ported to the cluster, the curve replayed, and Helm,
   Terraform, a CI and a managed cloud.
 - **Tests and CI**, then **Linux systems**: a pytest suite on push_swap run
@@ -378,6 +387,7 @@ One folder per phase, and inside it one folder per sub-module.
 
 <!-- arbre: written by carte_phases.py from what git publishes. Do not edit by hand. -->
 ```
+.gitattributes             keeps the notebooks out of the language statistics
 .github/                   the workflow that runs tools/check.py on every push
 .gitignore                 what stays out, and why: 42 subjects above all
 DECISIONS.md               the decisions that changed the roadmap, with their evidence
@@ -423,7 +433,7 @@ ms-03-inference-basics/    measured inference, the basics, Maxime, L2 after the 
     inf-07-saturation/     the breaking point, and the physical limit that sets it
 ms-04-infrastructure/      school and the front door, in progress
     README.md              its sub-modules in the order of the work, and their state
-    ops-01-operations/     llama-server on a local Kubernetes, read by Prometheus
+    ops-01-operations/     llama-server on a local Kubernetes, read by Prometheus, and its outage written up
 ms-05-contribution/        the school's AI projects, entering vLLM, its page only
 ms-06-service/             agents, network, the service, its page only
 ms-07-cpu/                 the C engine, parallelism on CPU, after the common core

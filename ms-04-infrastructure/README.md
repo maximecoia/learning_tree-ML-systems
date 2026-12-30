@@ -31,7 +31,7 @@ One table, from what is done to what waits. Every state is read from a grader, n
 |  | `ds-01-mapreduce-kv` | not started · not counted here | the course's own tests, under `go test -race` | MIT 6.5840, labs 1 and 2, spring 2026 |
 |  | `ops-02-control` | paused until the common core ends | nothing yet | its place is kept in the curriculum |
 
-**Alongside, in the background.** The curriculum files these under a `fil` named « Carrière, en fond »: work that runs beside the sequence rather than as a step of it. `pro-00-interviews` not started, graded by LeetCode's judge, on cases nobody sees.
+**Alongside, in the background.** Work that runs beside the sequence rather than as a step of it. `pro-00-interviews` not started, graded by LeetCode's judge, on cases nobody sees.
 
 ## What each sub-module covers
 
